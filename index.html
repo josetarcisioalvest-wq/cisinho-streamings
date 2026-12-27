@@ -276,6 +276,8 @@ header.top{
 .card:hover{transform:translateY(-5px);border-color:rgba(16,255,112,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 20px 44px rgba(0,0,0,.55), 0 0 30px rgba(16,255,112,.18)}
 .thumb{position:relative;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden}
 .thumb .mark{font-size:34px;font-weight:900;letter-spacing:-.05em;color:rgba(255,255,255,.94);text-shadow:0 6px 24px rgba(0,0,0,.55);z-index:2}
+.thumb .art{width:88%;height:auto;z-index:2;filter:drop-shadow(0 6px 18px rgba(0,0,0,.55))}
+.thumb .art text{font-family:'Arial Black',Arial,Helvetica,sans-serif}
 .thumb .sheen{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 0%, rgba(255,255,255,.34), transparent 58%)}
 .thumb .scan{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px);background-size:100% 6px;opacity:.5}
 .tag{
@@ -449,11 +451,11 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
     <div class="pills-wrap">
       <div class="pills" id="pills">
         <button class="pill active" data-cat="todos">Todos <span class="num" id="catCount">(19)</span></button>
+        <button class="pill gold" data-cat="iptv">📺 IPTV</button>
         <button class="pill gold" data-cat="ofertas">🔥 Ofertas</button>
         <button class="pill" data-cat="filmes">FILMES & SÉRIES</button>
         <button class="pill" data-cat="esportes">ESPORTES</button>
         <button class="pill" data-cat="combos">COMBOS</button>
-        <button class="pill" data-cat="iptv">📺 IPTV</button>
       </div>
     </div>
   </header>
@@ -627,6 +629,28 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
 const WHATSAPP_NUMBER = "5592984552616";
 const WHATSAPP_MSG = "Olá! Vim pelo site da Cisinho Streamings e quero saber mais sobre as assinaturas.";
 
+/* ---------------- ARTES DOS CARDS (SVG, sem depender de imagem externa) ---------------- */
+const ART = {
+"Netflix Premium 4K": `<svg class="art" viewBox="0 0 160 100"><text x="80" y="58" text-anchor="middle" font-family="Impact,'Arial Black',sans-serif" font-size="34" fill="#fff" letter-spacing="1.5">NETFLIX</text><rect x="56" y="68" width="48" height="17" rx="8.5" fill="rgba(0,0,0,.38)"/><text x="80" y="81" text-anchor="middle" font-family="Arial" font-size="10" font-weight="900" fill="#fff" letter-spacing="1">4K HDR</text></svg>`,
+"Netflix Padrão": `<svg class="art" viewBox="0 0 160 100"><text x="80" y="58" text-anchor="middle" font-family="Impact,'Arial Black',sans-serif" font-size="30" fill="#fff" letter-spacing="1.2">NETFLIX</text><rect x="52" y="68" width="56" height="17" rx="8.5" fill="rgba(0,0,0,.38)"/><text x="80" y="81" text-anchor="middle" font-family="Arial" font-size="10" font-weight="900" fill="#fff" letter-spacing="1">FULL HD</text></svg>`,
+"Disney+ Premium": `<svg class="art" viewBox="0 0 160 100"><path d="M24 54 Q80 20 136 54" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><text x="80" y="80" text-anchor="middle" font-family="'Brush Script MT','Segoe Script',Georgia,cursive" font-size="33" font-style="italic" fill="#fff">Disney+</text></svg>`,
+"HBO Max": `<svg class="art" viewBox="0 0 160 100"><rect x="46" y="18" width="68" height="28" rx="6" fill="#fff"/><text x="80" y="40" text-anchor="middle" font-family="Arial" font-weight="900" font-size="19" fill="#1A0B33" letter-spacing=".5">HBO</text><text x="80" y="76" text-anchor="middle" font-family="Arial" font-weight="900" font-size="28" fill="#fff" letter-spacing="-.5">max</text></svg>`,
+"Prime Video": `<svg class="art" viewBox="0 0 160 100"><text x="80" y="48" text-anchor="middle" font-family="Arial" font-weight="700" font-size="23" fill="#fff">prime video</text><path d="M44 58 q30 17 60 3" stroke="#FFB000" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M96 57 l13 4 l-11 7 z" fill="#FFB000"/></svg>`,
+"Globoplay + Canais": `<svg class="art" viewBox="0 0 160 100"><text x="80" y="50" text-anchor="middle" font-family="Arial" font-weight="900" font-size="21" fill="#fff" letter-spacing="-1">globoplay</text><rect x="42" y="60" width="76" height="19" rx="9.5" fill="rgba(0,0,0,.34)"/><text x="80" y="73" text-anchor="middle" font-family="Arial" font-size="9.5" font-weight="800" fill="#fff" letter-spacing="1.1">CANAIS AO VIVO</text></svg>`,
+"Paramount+": `<svg class="art" viewBox="0 0 160 100"><path d="M60 42 L80 14 L100 42 Z" fill="#fff" opacity=".95"/><path d="M52 42 q28 -12 56 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/><text x="80" y="70" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="19" fill="#fff">Paramount+</text></svg>`,
+"Apple TV+": `<svg class="art" viewBox="0 0 160 100"><path d="M70 30 q3 -11 15 -13 q-1 11 -12 15 z" fill="#fff" opacity=".9"/><text x="80" y="66" text-anchor="middle" font-family="Arial" font-weight="300" font-size="36" fill="#fff">tv+</text></svg>`,
+"Telecine": `<svg class="art" viewBox="0 0 160 100"><text x="72" y="58" text-anchor="middle" font-family="Arial" font-weight="800" font-size="21" fill="#fff">telecine</text><path d="M124 44 l20 14 l-20 14 z" fill="#fff" opacity=".9"/></svg>`,
+"Crunchyroll": `<svg class="art" viewBox="0 0 160 100"><circle cx="36" cy="44" r="15" fill="none" stroke="#fff" stroke-width="4" opacity=".9"/><path d="M32 37 l11 7 l-11 7 z" fill="#fff"/><text x="98" y="51" text-anchor="middle" font-family="Arial" font-weight="800" font-size="17" fill="#fff">crunchyroll</text></svg>`,
+"Discovery+": `<svg class="art" viewBox="0 0 160 100"><circle cx="34" cy="42" r="13" fill="none" stroke="#fff" stroke-width="3"/><path d="M34 29 v26 M21 42 h26" stroke="#fff" stroke-width="2" opacity=".75"/><text x="98" y="50" text-anchor="middle" font-family="Arial" font-weight="900" font-size="18" fill="#fff">Discovery+</text></svg>`,
+"Premiere FC": `<svg class="art" viewBox="0 0 160 100"><text x="80" y="44" text-anchor="middle" font-family="Arial" font-weight="900" font-size="18" fill="#fff" letter-spacing="2">PREMIERE</text><rect x="58" y="54" width="44" height="23" rx="11.5" fill="#fff"/><text x="80" y="71" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="#0B2B3D">FC</text></svg>`,
+"Star+": `<svg class="art" viewBox="0 0 160 100"><path d="M48 20 l7 16 l17 2 l-13 12 l3 17 l-14 -9 l-14 9 l3 -17 l-13 -12 l17 -2 z" fill="#fff" opacity=".92"/><text x="106" y="58" text-anchor="middle" font-family="Arial" font-weight="800" font-size="26" fill="#fff">Star+</text></svg>`,
+"DAZN": `<svg class="art" viewBox="0 0 160 100"><text x="80" y="62" text-anchor="middle" font-family="Arial" font-weight="900" font-style="italic" font-size="36" fill="#fff" letter-spacing="3">DAZN</text></svg>`,
+"Combo Netflix + Disney+": `<svg class="art" viewBox="0 0 160 100"><text x="80" y="42" text-anchor="middle" font-family="Arial" font-weight="900" font-size="21" fill="#fff">COMBO</text><text x="80" y="66" text-anchor="middle" font-family="Arial" font-weight="800" font-size="11.5" fill="#fff" opacity=".92">NETFLIX + DISNEY+</text></svg>`,
+"Combo Max + Prime Video": `<svg class="art" viewBox="0 0 160 100"><text x="80" y="42" text-anchor="middle" font-family="Arial" font-weight="900" font-size="21" fill="#fff">COMBO</text><text x="80" y="66" text-anchor="middle" font-family="Arial" font-weight="800" font-size="11" fill="#fff" opacity=".92">MAX + PRIME VIDEO</text></svg>`,
+"Combo Globoplay + Premiere": `<svg class="art" viewBox="0 0 160 100"><text x="80" y="42" text-anchor="middle" font-family="Arial" font-weight="900" font-size="21" fill="#fff">COMBO</text><text x="80" y="66" text-anchor="middle" font-family="Arial" font-weight="800" font-size="10" fill="#fff" opacity=".92">GLOBOPLAY + PREMIERE</text></svg>`,
+"IPTV Cisinho": `<svg class="art" viewBox="0 0 160 100"><rect x="42" y="16" width="76" height="48" rx="9" fill="rgba(0,0,0,.32)" stroke="#fff" stroke-width="2.5"/><path d="M62 74 l-9 11 M98 74 l9 11" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="80" y="49" text-anchor="middle" font-family="Arial" font-weight="900" font-size="22" fill="#fff" letter-spacing="1">IPTV</text></svg>`
+};
+
 /* ---------------- DADOS ---------------- */
 /* IPTV: três planos — o cliente escolhe dentro do próprio card */
 const IPTV_OPTS = [
@@ -703,7 +727,7 @@ function render(){
         <div class="sheen"></div>
         <div class="scan"></div>
         ${p.tag ? `<span class="tag ${p.hot ? "hot" : ""}">${p.hot ? "🎁 " : ""}${p.tag}</span>` : ""}
-        <span class="mark">${p.m}</span>
+        <span class="mark">${ART[p.n] || p.m}</span>
       </div>
       <div class="pbody">
         <div class="pname">${p.n}</div>
