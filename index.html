@@ -126,6 +126,9 @@ header.top{
   border-color:rgba(245,158,11,.45);
   box-shadow:0 0 22px rgba(245,158,11,.25), inset 0 0 18px rgba(245,158,11,.12);
 }
+.pill.red{color:#FF9A9A;border-color:rgba(255,80,80,.45);background:rgba(255,60,60,.09)}
+.pill.red:hover{color:#fff;border-color:rgba(255,80,80,.78)}
+.pill.red.active{color:#fff;border-color:rgba(255,80,80,.85);background:linear-gradient(180deg,rgba(255,80,80,.32),rgba(255,60,60,.12));box-shadow:0 0 22px rgba(255,60,60,.3)}
 .pill .num{font-size:12px;font-weight:700;opacity:.62}
 
 /* ---------- HERO ---------- */
@@ -479,6 +482,7 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
         <button class="pill" data-cat="filmes">FILMES & SÉRIES</button>
         <button class="pill" data-cat="esportes">ESPORTES</button>
         <button class="pill" data-cat="combos">COMBOS</button>
+        <button class="pill red" data-cat="adulto">🔞 +18</button>
       </div>
     </div>
   </header>
@@ -721,7 +725,8 @@ const CAT_TITLES = {
   filmes:["Filmes & Séries","Netflix, Disney+, Max, Prime e mais"],
   esportes:["Esportes ao vivo","Futebol e campeonatos com entrega automática"],
   combos:["Combos","Dois streamings em um único pagamento"],
-  iptv:["IPTV","Canais, filmes e futebol ao vivo — escolha o plano no card"]
+  iptv:["IPTV","Canais, filmes e futebol ao vivo — escolha o plano no card"],
+  adulto:["🔞 Conteúdo +18","Somente para maiores de 18 anos"]
 };
 
 /* ---------------- ESTADO ---------------- */
@@ -789,7 +794,9 @@ function render(){
   secCount.textContent = `${list.length} ${list.length === 1 ? "item" : "itens"}`;
 
   if(!list.length){
-    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px 20px;color:#9CA3AF;font-weight:600">Nenhum item encontrado. Tente outro termo 🔍</div>`;
+    grid.innerHTML = (cat === "adulto" && !list.length)
+      ? `<div style="grid-column:1/-1;text-align:center;padding:42px 22px;border:1px dashed rgba(255,90,90,.45);border-radius:20px;background:rgba(255,60,60,.05)"><div style="font-size:30px;line-height:1">🔞</div><div style="margin-top:10px;font-size:16px;font-weight:900;color:#fff">Conteúdo +18 em breve</div><div style="margin-top:6px;font-size:13px;color:#9CA3AF;font-weight:600;line-height:1.5">Os itens desta seção serão liberados em breve.<br/>Fale com o suporte para saber o que já está disponível.</div></div>`
+      : `<div style="grid-column:1/-1;text-align:center;padding:48px 20px;color:#9CA3AF;font-weight:600">Nenhum item encontrado. Tente outro termo 🔍</div>`;
   }
 }
 
