@@ -288,11 +288,24 @@ header.top{
 .pbody{padding:12px 12px 13px;display:flex;flex-direction:column;gap:7px;flex:1}
 .pname{font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
 .pdesc{font-size:11.5px;color:var(--muted);font-weight:500;line-height:1.3}
+/* seletor de plano (Mensal / Trimestral / Anual) */
+.opts{display:flex;gap:6px;margin-top:2px}
+.opt{flex:1;min-width:0;padding:7px 2px;border-radius:11px;text-align:center;line-height:1.1;
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#C7CED6;
+  font-family:inherit;font-size:10.5px;font-weight:800;letter-spacing:-.01em;cursor:pointer;transition:.18s ease}
+.opt b{display:block;font-weight:900}
+.opt span{display:block;margin-top:2px;font-size:8.5px;font-weight:700;color:var(--muted-2)}
+.opt:hover{border-color:rgba(16,255,112,.4);color:#fff}
+.opt.on{border-color:rgba(16,255,112,.7);background:rgba(16,255,112,.14);color:#fff;
+  box-shadow:0 0 18px rgba(16,255,112,.22), inset 0 1px 0 rgba(255,255,255,.12)}
+.opt.on span{color:#8CFFB8}
 .pfoot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px}
 .price{display:flex;flex-direction:column;line-height:1.05}
 .price .old{font-size:10.5px;color:var(--muted-2);text-decoration:line-through;font-weight:600}
 .price .now{font-size:17px;font-weight:900;color:#fff;letter-spacing:-.03em}
 .price .now span{font-size:11px;font-weight:700;color:var(--muted)}
+.price .off{align-self:flex-start;margin-top:4px;padding:2px 7px;border-radius:999px;font-size:9.5px;font-weight:900;
+  background:rgba(16,255,112,.14);color:#3BFF95;border:1px solid rgba(16,255,112,.35)}
 .add{
   width:38px;height:38px;border-radius:12px;flex:0 0 38px;display:grid;place-items:center;cursor:pointer;
   border:1px solid rgba(16,255,112,.45);background:rgba(16,255,112,.14);color:#3BFF95;
@@ -440,6 +453,7 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
         <button class="pill" data-cat="filmes">FILMES & SÉRIES</button>
         <button class="pill" data-cat="esportes">ESPORTES</button>
         <button class="pill" data-cat="combos">COMBOS</button>
+        <button class="pill" data-cat="iptv">📺 IPTV</button>
       </div>
     </div>
   </header>
@@ -593,8 +607,8 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
   <div class="dlist" id="dlist"></div>
   <div class="dfoot">
     <div class="dtotal"><span>Total no Pix</span><b id="dtotal">R$ 0,00</b></div>
-    <button class="pay" id="payBtn">Finalizar com Pix</button>
-    <p class="dnote">Aprovação imediata • Entrega automática 24h</p>
+    <button class="pay" id="payBtn">Enviar pedido no WhatsApp</button>
+    <p class="dnote">O pedido vai pronto no WhatsApp • Pagamento no Pix</p>
   </div>
 </aside>
 
@@ -614,6 +628,12 @@ const WHATSAPP_NUMBER = "5592984552616";
 const WHATSAPP_MSG = "Olá! Vim pelo site da Cisinho Streamings e quero saber mais sobre as assinaturas.";
 
 /* ---------------- DADOS ---------------- */
+/* IPTV: três planos — o cliente escolhe dentro do próprio card */
+const IPTV_OPTS = [
+  {k:"Mensal",     t:"30 dias",  p:35,  o:35,  s:"mês"},
+  {k:"Trimestral", t:"90 dias",  p:75,  o:105, s:"trim."},
+  {k:"Anual",      t:"365 dias", p:180, o:420, s:"ano"}
+];
 const PRODUCTS = [
   {n:"Netflix Premium 4K", d:"4 telas • Ultra HD", p:24.90, o:49.90, cat:"filmes", g:"linear-gradient(140deg,#E50914,#7A0207)", m:"N", tag:"TOP", hot:true},
   {n:"Netflix Padrão", d:"2 telas • Full HD", p:16.90, o:34.90, cat:"filmes", g:"linear-gradient(140deg,#B80712,#4A0206)", m:"N", tag:"", hot:false},
@@ -631,7 +651,8 @@ const PRODUCTS = [
   {n:"DAZN", d:"Esportes ao vivo", p:24.90, o:49.90, cat:"esportes", g:"linear-gradient(140deg,#1F2937,#000000)", m:"DZ", tag:"", hot:false},
   {n:"Combo Netflix + Disney+", d:"2 assinaturas no mesmo Pix", p:39.90, o:83.90, cat:"combos", g:"linear-gradient(140deg,#E50914,#1A4ED8)", m:"2x", tag:"COMBO", hot:true},
   {n:"Combo Max + Prime Video", d:"2 assinaturas no mesmo Pix", p:29.90, o:62.90, cat:"combos", g:"linear-gradient(140deg,#7B2FF7,#00A8E1)", m:"2x", tag:"COMBO", hot:true},
-  {n:"Combo Globoplay + Premiere", d:"Filmes e futebol ao vivo", p:37.90, o:86.90, cat:"combos", g:"linear-gradient(140deg,#F04158,#0EA5E9)", m:"2x", tag:"COMBO", hot:true}
+  {n:"Combo Globoplay + Premiere", d:"Filmes e futebol ao vivo", p:37.90, o:86.90, cat:"combos", g:"linear-gradient(140deg,#F04158,#0EA5E9)", m:"2x", tag:"COMBO", hot:true},
+  {n:"IPTV Cisinho", d:"Canais, filmes e futebol ao vivo", p:35, o:105, cat:"iptv", g:"linear-gradient(140deg,#FFC53D,#8A5B00)", m:"<span style='font-size:26px'>IPTV</span>", tag:"NOVO", hot:true, opts:IPTV_OPTS}
 ];
 
 const CAT_TITLES = {
@@ -639,13 +660,15 @@ const CAT_TITLES = {
   ofertas:["🔥 Ofertas da semana","Os streamings mais procurados com desconto"],
   filmes:["Filmes & Séries","Netflix, Disney+, Max, Prime e mais"],
   esportes:["Esportes ao vivo","Futebol e campeonatos com entrega automática"],
-  combos:["Combos","Dois streamings em um único pagamento"]
+  combos:["Combos","Dois streamings em um único pagamento"],
+  iptv:["IPTV","Canais, filmes e futebol ao vivo — escolha o plano no card"]
 };
 
 /* ---------------- ESTADO ---------------- */
 let cat = "todos";
 let query = "";
 let cart = [];
+let sel = {};   /* plano escolhido por produto: sel[indice] = 0 | 1 | 2 */
 
 const grid = document.getElementById("grid");
 const secTitle = document.getElementById("secTitle");
@@ -661,8 +684,21 @@ function render(){
     return okCat && okQ;
   });
 
-  grid.innerHTML = list.map((p, i) => `
-    <article class="card" data-i="${PRODUCTS.indexOf(p)}">
+  grid.innerHTML = list.map(p => {
+    const idx = PRODUCTS.indexOf(p);
+    const hasOpts = !!p.opts;
+    const si = hasOpts ? (sel[idx] || 0) : 0;
+    const op = hasOpts ? p.opts[si] : null;
+    const price = hasOpts ? op.p : p.p;
+    const old = hasOpts ? (op.o > op.p ? op.o : 0) : p.o;
+    const off = (hasOpts && old) ? Math.round((1 - price / old) * 100) : 0;
+    const unit = hasOpts ? op.s : "mês";
+    const optsHtml = hasOpts ? `
+        <div class="opts">
+          ${p.opts.map((x, k) => `<button class="opt ${k === si ? "on" : ""}" data-opt="${idx}:${k}"><b>${x.k}</b><span>${x.t}</span></button>`).join("")}
+        </div>` : "";
+    return `
+    <article class="card" data-i="${idx}">
       <div class="thumb" style="background:${p.g}">
         <div class="sheen"></div>
         <div class="scan"></div>
@@ -671,19 +707,20 @@ function render(){
       </div>
       <div class="pbody">
         <div class="pname">${p.n}</div>
-        <div class="pdesc">${p.d}</div>
+        <div class="pdesc">${p.d}</div>${optsHtml}
         <div class="pfoot">
           <div class="price">
-            <span class="old">${brl(p.o)}</span>
-            <span class="now">${brl(p.p)}<span>/mês</span></span>
+            ${old ? `<span class="old">${brl(old)}</span>` : ""}
+            <span class="now">${brl(price)}<span>/${unit}</span></span>
+            ${off > 0 ? `<span class="off">-${off}% OFF</span>` : ""}
           </div>
-          <button class="add" data-add="${PRODUCTS.indexOf(p)}" aria-label="Adicionar ${p.n}">
+          <button class="add" data-add="${idx}:${si}" aria-label="Adicionar ${p.n}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
           </button>
         </div>
       </div>
     </article>
-  `).join("");
+  `;}).join("");
 
   document.getElementById("catCount").textContent = `(${PRODUCTS.length})`;
   const [t, s] = CAT_TITLES[cat] || CAT_TITLES.todos;
@@ -697,17 +734,22 @@ function render(){
 }
 
 /* ---------------- CARRINHO ---------------- */
-function addToCart(i){
+const keyOf = c => `${c.i}:${c.k}`;
+const itemPrice = c => { const p = PRODUCTS[c.i]; return p.opts ? p.opts[c.k].p : p.p; };
+const itemLabel = c => { const p = PRODUCTS[c.i]; return p.opts ? `${p.n} • ${p.opts[c.k].k} (${p.opts[c.k].t})` : p.n; };
+
+function addToCart(i, k){
+  k = k || 0;
   const p = PRODUCTS[i];
-  const found = cart.find(c => c.i === i);
-  if(found) found.q++; else cart.push({i, q:1});
-  renderCart(); toast(`${p.n} adicionado`);
+  const found = cart.find(c => c.i === i && c.k === k);
+  if(found) found.q++; else cart.push({i, k, q:1});
+  renderCart(); toast(`${p.n}${p.opts ? " • " + p.opts[k].k : ""} adicionado`);
 }
 function renderCart(){
   const count = cart.reduce((a,c) => a + c.q, 0);
   document.getElementById("cartCount").textContent = count;
   const list = document.getElementById("dlist");
-  const total = cart.reduce((a,c) => a + PRODUCTS[c.i].p * c.q, 0);
+  const total = cart.reduce((a,c) => a + itemPrice(c) * c.q, 0);
   document.getElementById("dtotal").textContent = brl(total);
 
   if(!cart.length){
@@ -718,11 +760,11 @@ function renderCart(){
     const p = PRODUCTS[c.i];
     return `<div class="ditem">
       <div class="di-th" style="background:${p.g}">${p.m}</div>
-      <div class="di-i"><b>${p.n}</b><span>${brl(p.p * c.q)}</span></div>
+      <div class="di-i"><b>${itemLabel(c)}</b><span>${brl(itemPrice(c) * c.q)}</span></div>
       <div class="qty">
-        <button class="qbtn" data-dec="${c.i}">−</button>
+        <button class="qbtn" data-dec="${keyOf(c)}">−</button>
         <b>${c.q}</b>
-        <button class="qbtn" data-inc="${c.i}">+</button>
+        <button class="qbtn" data-inc="${keyOf(c)}">+</button>
       </div>
     </div>`;
   }).join("");
@@ -748,18 +790,32 @@ document.getElementById("pills").addEventListener("click", e => {
 });
 
 grid.addEventListener("click", e => {
+  const opt = e.target.closest("[data-opt]");
+  if(opt){
+    e.stopPropagation();
+    const [i, k] = opt.dataset.opt.split(":").map(Number);
+    sel[i] = k; render(); return;
+  }
   const btn = e.target.closest("[data-add]");
-  if(btn){ e.stopPropagation(); addToCart(+btn.dataset.add); return; }
+  if(btn){
+    e.stopPropagation();
+    const [i, k] = btn.dataset.add.split(":").map(Number);
+    addToCart(i, k || 0); return;
+  }
   const card = e.target.closest(".card");
-  if(card){ addToCart(+card.dataset.i); }
+  if(card){ const i = +card.dataset.i; addToCart(i, sel[i] || 0); }
 });
 
 document.getElementById("dlist").addEventListener("click", e => {
   const inc = e.target.closest("[data-inc]");
   const dec = e.target.closest("[data-dec]");
-  if(inc){ cart.find(c => c.i === +inc.dataset.inc).q++; renderCart(); }
+  const find = key => {
+    const [i, k] = String(key).split(":").map(Number);
+    return cart.find(c => c.i === i && c.k === (k || 0));
+  };
+  if(inc){ find(inc.dataset.inc).q++; renderCart(); }
   if(dec){
-    const item = cart.find(c => c.i === +dec.dataset.dec);
+    const item = find(dec.dataset.dec);
     item.q--; if(item.q <= 0) cart = cart.filter(c => c !== item);
     renderCart();
   }
@@ -796,7 +852,13 @@ document.getElementById("catalogBtn").onclick = () =>
   document.getElementById("grid").scrollIntoView({behavior:"smooth", block:"start"});
 document.getElementById("payBtn").onclick = () => {
   if(!cart.length){ toast("Adicione um item primeiro"); return; }
-  toast("Gerando QR Code Pix…");
+  if(!WHATSAPP_NUMBER){ toast("Configure o número em WHATSAPP_NUMBER"); return; }
+  const total = cart.reduce((a,c) => a + itemPrice(c) * c.q, 0);
+  const linhas = cart.map(c => `• ${itemLabel(c)} (${c.q}x) — ${brl(itemPrice(c) * c.q)}`).join("\n");
+  const msg = `Olá! Quero fazer um pedido no site Cisinho Streamings:\n\n${linhas}\n\nTotal: ${brl(total)}\n\nPode me mandar o Pix?`;
+  const link = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  toast("Abrindo o WhatsApp com seu pedido…");
+  setTimeout(() => window.open(link, "_blank"), 350);
 };
 
 const dots = [...document.querySelectorAll(".dot")];
