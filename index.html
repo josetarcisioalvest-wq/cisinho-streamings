@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Cisinho Streamings — Natal • Liquid Glass</title>
+<title>Cisinho Streamings — Manaus • Liquid Glass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -316,6 +316,29 @@ header.top{
 .add:hover{background:linear-gradient(180deg,#25FF85,#0BD45F);color:#04210F;box-shadow:0 0 22px rgba(16,255,112,.65)}
 .add svg{width:17px;height:17px}
 
+/* ---------- COMUNIDADE ---------- */
+.community{
+  margin-top:26px;border-radius:var(--r-lg);padding:20px 18px;
+  display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;
+  border:1px solid rgba(16,255,112,.34);
+  background:
+    radial-gradient(420px 200px at 50% 0%, rgba(16,255,112,.18), transparent 70%),
+    linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,.012));
+  box-shadow:0 0 46px rgba(16,255,112,.12), inset 0 1px 0 rgba(255,255,255,.07);
+}
+.community .c-ico{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:rgba(16,255,112,.14);border:1px solid rgba(16,255,112,.42);color:#3BFF95;
+}
+.community .c-ico svg{width:24px;height:24px}
+.community h3{margin:0;font-size:20px;font-weight:900;letter-spacing:-.03em}
+.community p{margin:7px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+@media(min-width:760px){
+  .community{flex-direction:row;text-align:left;padding:22px 26px;gap:20px}
+  .community .c-txt{flex:1}
+  .community button{flex:0 0 auto}
+}
+
 /* ---------- CTA STRIP ---------- */
 .strip{
   margin-top:30px;border-radius:var(--r-lg);padding:24px 20px;text-align:center;
@@ -430,7 +453,7 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
         <span class="brand-text">
           <span class="brand-name">Cisinho</span>
           <span class="brand-sub">Streamings</span>
-          <span class="brand-tag">Natal • Liquid Glass</span>
+          <span class="brand-tag">Manaus • Liquid Glass</span>
         </span>
       </a>
       <div class="top-actions">
@@ -519,7 +542,7 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
   </section>
 
   <!-- ======= BENEFITS ======= -->
-  <section class="benefits">
+  <section class="benefits" id="benefits">
     <div class="bcard">
       <div class="bico green">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11l-1 8.5 8.5-11.5H12l1-8.5z"/></svg>
@@ -556,9 +579,21 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
       </div>
       <div class="btxt">
         <h4>Suporte via WhatsApp</h4>
-        <p>Seg. a sáb., 9h às 21h (BRT)</p>
+        <p>Seg. a sáb., 8h às 23h (BRT)</p>
       </div>
     </div>
+  </section>
+
+  <!-- ======= COMUNIDADE ======= -->
+  <section class="community">
+    <div class="c-ico">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="3.4"/><path d="M21.5 20v-2a4 4 0 00-3-3.87"/><path d="M15.5 4.2a3.4 3.4 0 010 6.6"/></svg>
+    </div>
+    <div class="c-txt">
+      <h3>Entre na comunidade Cisinho</h3>
+      <p>Ofertas antes de todo mundo, avisos de novos streamings no catálogo e um lugar para tirar dúvidas com a gente.</p>
+    </div>
+    <button class="btn-wa" id="communityBtn">Entrar na comunidade</button>
   </section>
 
   <!-- ======= PRODUCTS ======= -->
@@ -587,13 +622,11 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
 
   <footer>
     <div class="fl">
-      <a href="#">Catálogo</a>
-      <a href="#">Como funciona</a>
+      <a href="#grid">Catálogo</a>
+      <a href="#benefits">Como funciona</a>
       <a href="#">Garantia</a>
-      <a href="#">Termos</a>
-      <a href="#">Privacidade</a>
     </div>
-    <p class="cp">Cisinho Streamings • Natal, RN — Brazil<br/>Produtos digitais entregues por e-mail e painel do pedido. CNPJ 00.000.000/0001-00.</p>
+    <p class="cp">Cisinho Streamings • Manaus, AM — Brasil<br/>Produtos digitais entregues após o pagamento no Pix. Atendimento de seg. a sáb., 8h às 23h.</p>
   </footer>
 </div>
 
@@ -628,6 +661,9 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
 --------------------------------------------- */
 const WHATSAPP_NUMBER = "5592984552616";
 const WHATSAPP_MSG = "Olá! Vim pelo site da Cisinho Streamings e quero saber mais sobre as assinaturas.";
+/* Link do grupo/comunidade. Cole aqui o convite (ex.: https://chat.whatsapp.com/XXXX).
+   Se ficar vazio, o botão abre uma conversa no WhatsApp da loja. */
+const COMMUNITY_LINK = "https://t.me/+cMJW-oRIo1c2YTJh";
 
 /* ---------------- ARTES DOS CARDS (SVG, sem depender de imagem externa) ---------------- */
 const ART = {
@@ -869,6 +905,18 @@ document.getElementById("heroCta").onclick = openCart;
 document.getElementById("waBtn").onclick = () => {
   if(!WHATSAPP_NUMBER){ toast("Configure o número em WHATSAPP_NUMBER"); return; }
   const link = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MSG)}`;
+  toast("Abrindo conversa no WhatsApp…");
+  setTimeout(() => window.open(link, "_blank"), 350);
+};
+document.getElementById("communityBtn").onclick = () => {
+  if(COMMUNITY_LINK){
+    toast("Abrindo a comunidade…");
+    setTimeout(() => window.open(COMMUNITY_LINK, "_blank"), 350);
+    return;
+  }
+  if(!WHATSAPP_NUMBER){ toast("Configure o número em WHATSAPP_NUMBER"); return; }
+  const msg = "Olá! Quero entrar na comunidade da Cisinho Streamings.";
+  const link = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
   toast("Abrindo conversa no WhatsApp…");
   setTimeout(() => window.open(link, "_blank"), 350);
 };
