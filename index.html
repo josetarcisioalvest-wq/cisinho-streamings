@@ -126,9 +126,6 @@ header.top{
   border-color:rgba(245,158,11,.45);
   box-shadow:0 0 22px rgba(245,158,11,.25), inset 0 0 18px rgba(245,158,11,.12);
 }
-.pill.red{color:#FF9A9A;border-color:rgba(255,80,80,.45);background:rgba(255,60,60,.09)}
-.pill.red:hover{color:#fff;border-color:rgba(255,80,80,.78)}
-.pill.red.active{color:#fff;border-color:rgba(255,80,80,.85);background:linear-gradient(180deg,rgba(255,80,80,.32),rgba(255,60,60,.12));box-shadow:0 0 22px rgba(255,60,60,.3)}
 .pill .num{font-size:12px;font-weight:700;opacity:.62}
 
 /* ---------- HERO ---------- */
@@ -408,6 +405,27 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
   box-shadow:0 0 28px rgba(16,255,112,.5), inset 0 1px 0 rgba(255,255,255,.5);
 }
 .dnote{font-size:11px;color:var(--muted-2);text-align:center;font-weight:500}
+.pay.wa{background:rgba(255,255,255,.06);color:#E8F3EB;border:1px solid rgba(255,255,255,.16);box-shadow:none;font-size:13.5px}
+.pay:disabled{opacity:.6;cursor:not-allowed}
+
+/* ---------- PIX MODAL ---------- */
+.pixmodal{position:fixed;inset:0;z-index:130;display:none;place-items:center;padding:16px;background:rgba(0,0,0,.8);backdrop-filter:blur(6px);overflow-y:auto}
+.pixmodal.on{display:grid}
+.pixcard{width:min(380px,100%);border-radius:22px;padding:22px 20px;background:linear-gradient(180deg,#0B140E,#050805);border:1px solid rgba(16,255,112,.28);box-shadow:0 30px 90px rgba(0,0,0,.8);text-align:center}
+.pixcard h3{margin:0 0 4px;font-size:19px;font-weight:900;letter-spacing:-.02em}
+.pixsub{font-size:12.5px;color:var(--muted);font-weight:600;margin:0 0 14px}
+.pixqr{width:196px;height:196px;margin:0 auto 12px;padding:10px;border-radius:16px;background:#fff;display:grid;place-items:center}
+.pixqr img{width:100%;height:100%;display:block}
+.pixtot{font-size:12.5px;color:var(--muted);font-weight:600}
+.pixtot b{display:block;font-size:26px;font-weight:900;color:#3BFF95;letter-spacing:-.03em}
+.pixcode{display:flex;gap:8px;margin:12px 0 10px;align-items:stretch}
+.pixcode textarea{flex:1;height:48px;resize:none;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#DDE9E0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;padding:7px 9px;line-height:1.4;word-break:break-all}
+.pixcopy{padding:0 14px;border-radius:12px;border:none;background:linear-gradient(180deg,#25FF85,#0BD45F);color:#04210F;font-weight:900;font-size:13px;cursor:pointer;font-family:inherit}
+.pixstatus{font-size:12.5px;font-weight:800;color:#C9922F;margin:2px 0 0}
+.pixstatus.ok{color:#3BFF95}
+.pixlink{display:none;margin-top:8px;font-size:12px;color:#9CA3AF;text-decoration:underline}
+.pixclose{margin-top:12px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit}
+.pixwa{margin-top:10px;width:100%;padding:13px;border-radius:12px;border:none;background:#25D366;color:#04210F;font-weight:900;font-size:13.5px;cursor:pointer;font-family:inherit;display:none}
 
 /* ---------- SEARCH ---------- */
 .searchbox{
@@ -482,7 +500,6 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
         <button class="pill" data-cat="filmes">FILMES & SÉRIES</button>
         <button class="pill" data-cat="esportes">ESPORTES</button>
         <button class="pill" data-cat="combos">COMBOS</button>
-        <button class="pill red" data-cat="adulto">🔞 +18</button>
       </div>
     </div>
   </header>
@@ -646,10 +663,30 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
   <div class="dlist" id="dlist"></div>
   <div class="dfoot">
     <div class="dtotal"><span>Total no Pix</span><b id="dtotal">R$ 0,00</b></div>
-    <button class="pay" id="payBtn">Enviar pedido no WhatsApp</button>
-    <p class="dnote">O pedido vai pronto no WhatsApp • Pagamento no Pix</p>
+    <button class="pay" id="pixBtn">Pagar com Pix</button>
+    <button class="pay wa" id="payBtn">Enviar pedido no WhatsApp</button>
+    <p class="dnote">Pix automático via Mercado Pago • ou envie o pedido no WhatsApp</p>
   </div>
 </aside>
+
+<!-- ======= PIX MODAL ======= -->
+<div class="pixmodal" id="pixModal">
+  <div class="pixcard">
+    <h3>Pagar com Pix</h3>
+    <p class="pixsub">Escaneie o QR Code ou copie o código no seu banco</p>
+    <div class="pixqr"><img id="pixQr" alt="QR Code do Pix" /></div>
+    <div class="pixtot">Total<b id="pixTotal">R$ 0,00</b></div>
+    <div class="pixcode">
+      <textarea id="pixCode" readonly></textarea>
+      <button class="pixcopy" id="pixCopy">Copiar</button>
+    </div>
+    <p class="pixstatus" id="pixStatus">Aguardando o pagamento…</p>
+    <p class="pixsub" id="pixExp" style="margin:6px 0 0"></p>
+    <a class="pixlink" id="pixLink" target="_blank" rel="noopener">Abrir no Mercado Pago</a>
+    <button class="pixwa" id="pixWa">Enviar comprovante no WhatsApp</button>
+    <button class="pixclose" id="pixClose">Fechar</button>
+  </div>
+</div>
 
 <!-- ======= SEARCH ======= -->
 <div class="searchbox" id="searchbox">
@@ -668,6 +705,8 @@ const WHATSAPP_MSG = "Olá! Vim pelo site da Cisinho Streamings e quero saber ma
 /* Link do grupo/comunidade. Cole aqui o convite (ex.: https://chat.whatsapp.com/XXXX).
    Se ficar vazio, o botão abre uma conversa no WhatsApp da loja. */
 const COMMUNITY_LINK = "https://t.me/+cMJW-oRIo1c2YTJh";
+/* Servidor do Pix (Cloudflare Worker → Mercado Pago). Não mexa aqui. */
+const WORKER_URL = "https://cisinho-streamings.alvesjose86465.workers.dev";
 
 /* ---------------- ARTES DOS CARDS (SVG, sem depender de imagem externa) ---------------- */
 const ART = {
@@ -725,8 +764,7 @@ const CAT_TITLES = {
   filmes:["Filmes & Séries","Netflix, Disney+, Max, Prime e mais"],
   esportes:["Esportes ao vivo","Futebol e campeonatos com entrega automática"],
   combos:["Combos","Dois streamings em um único pagamento"],
-  iptv:["IPTV","Canais, filmes e futebol ao vivo — escolha o plano no card"],
-  adulto:["🔞 Conteúdo +18","Somente para maiores de 18 anos"]
+  iptv:["IPTV","Canais, filmes e futebol ao vivo — escolha o plano no card"]
 };
 
 /* ---------------- ESTADO ---------------- */
@@ -794,9 +832,7 @@ function render(){
   secCount.textContent = `${list.length} ${list.length === 1 ? "item" : "itens"}`;
 
   if(!list.length){
-    grid.innerHTML = (cat === "adulto" && !list.length)
-      ? `<div style="grid-column:1/-1;text-align:center;padding:42px 22px;border:1px dashed rgba(255,90,90,.45);border-radius:20px;background:rgba(255,60,60,.05)"><div style="font-size:30px;line-height:1">🔞</div><div style="margin-top:10px;font-size:16px;font-weight:900;color:#fff">Conteúdo +18 em breve</div><div style="margin-top:6px;font-size:13px;color:#9CA3AF;font-weight:600;line-height:1.5">Os itens desta seção serão liberados em breve.<br/>Fale com o suporte para saber o que já está disponível.</div></div>`
-      : `<div style="grid-column:1/-1;text-align:center;padding:48px 20px;color:#9CA3AF;font-weight:600">Nenhum item encontrado. Tente outro termo 🔍</div>`;
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px 20px;color:#9CA3AF;font-weight:600">Nenhum item encontrado. Tente outro termo 🔍</div>`;
   }
 }
 
@@ -938,6 +974,97 @@ document.getElementById("payBtn").onclick = () => {
   const link = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
   toast("Abrindo o WhatsApp com seu pedido…");
   setTimeout(() => window.open(link, "_blank"), 350);
+};
+
+/* ---------------- PIX (Mercado Pago via Worker) ---------------- */
+const pixModal = document.getElementById("pixModal");
+let pixTimer = null, pixPedido = "", pixTotal = 0;
+
+async function gerarPix(){
+  if(!cart.length){ toast("Adicione um item primeiro"); return; }
+  const btn = document.getElementById("pixBtn");
+  const rotulo = btn.textContent;
+  btn.disabled = true; btn.textContent = "Gerando Pix…";
+  try{
+    const itens = cart.map(c => ({ i: c.i, k: c.k || 0, q: c.q, nome: itemLabel(c) }));
+    const r = await fetch(WORKER_URL + "/pix", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ itens })
+    });
+    const d = await r.json().catch(() => ({}));
+    if(!r.ok || !d.ok || !d.qr_code) throw new Error("falha ao gerar pix");
+    abrirPix(d);
+  }catch(e){
+    console.error(e);
+    toast("Não deu para gerar o Pix agora. Tente o WhatsApp.");
+  }finally{
+    btn.disabled = false; btn.textContent = rotulo;
+  }
+}
+
+function abrirPix(d){
+  pixPedido = d.pedido || ""; pixTotal = d.total || 0;
+  document.getElementById("pixQr").src = d.qr_code_base64 ? "data:image/png;base64," + d.qr_code_base64 : "";
+  document.getElementById("pixCode").value = d.qr_code || "";
+  document.getElementById("pixTotal").textContent = brl(pixTotal);
+  const st = document.getElementById("pixStatus");
+  st.className = "pixstatus";
+  st.textContent = "Aguardando o pagamento…";
+  document.getElementById("pixWa").style.display = "none";
+  const lk = document.getElementById("pixLink");
+  if(d.ticket_url){ lk.href = d.ticket_url; lk.style.display = "inline-block"; } else { lk.style.display = "none"; }
+  const ex = d.expira ? new Date(d.expira) : null;
+  document.getElementById("pixExp").textContent = ex
+    ? "Código válido até " + ex.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
+    : "";
+  pixModal.classList.add("on");
+  clearInterval(pixTimer);
+  let voltas = 0;
+  pixTimer = setInterval(() => {
+    voltas++;
+    if(voltas > 240){ clearInterval(pixTimer); return; }
+    if(document.hidden) return;
+    conferirPix();
+  }, 5000);
+}
+
+async function conferirPix(){
+  if(!pixPedido) return;
+  try{
+    const r = await fetch(WORKER_URL + "/status?id=" + encodeURIComponent(pixPedido));
+    const s = await r.json();
+    if(s && s.pago){
+      clearInterval(pixTimer);
+      const st = document.getElementById("pixStatus");
+      st.className = "pixstatus ok";
+      st.textContent = "✅ Pagamento confirmado!";
+      document.getElementById("pixWa").style.display = "block";
+      toast("Pagamento confirmado 🎉");
+    }
+  }catch(_){}
+}
+
+function fecharPix(){ pixModal.classList.remove("on"); clearInterval(pixTimer); }
+
+document.getElementById("pixBtn").onclick = gerarPix;
+document.getElementById("pixClose").onclick = fecharPix;
+pixModal.addEventListener("click", e => { if(e.target === pixModal) fecharPix(); });
+document.getElementById("pixCopy").onclick = async () => {
+  const t = document.getElementById("pixCode");
+  try{
+    await navigator.clipboard.writeText(t.value);
+    toast("Código Pix copiado!");
+  }catch(_){
+    t.focus(); t.select();
+    try{ document.execCommand("copy"); toast("Código Pix copiado!"); }
+    catch(__){ toast("Selecione o código e copie"); }
+  }
+};
+document.getElementById("pixWa").onclick = () => {
+  if(!WHATSAPP_NUMBER){ toast("Configure o número em WHATSAPP_NUMBER"); return; }
+  const msg = `Olá! Acabei de pagar ${brl(pixTotal)} no Pix pelo site (pedido ${pixPedido}). Vou mandar o comprovante aqui.`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
 };
 
 const dots = [...document.querySelectorAll(".dot")];
