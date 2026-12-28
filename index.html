@@ -427,6 +427,65 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
 .pixclose{margin-top:12px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit}
 .pixwa{margin-top:10px;width:100%;padding:13px;border-radius:12px;border:none;background:#25D366;color:#04210F;font-weight:900;font-size:13.5px;cursor:pointer;font-family:inherit;display:none}
 
+/* ---------- PÁGINA DO PRODUTO ---------- */
+.prodp{position:fixed;inset:0;z-index:112;background:linear-gradient(180deg,#070C08,#040604);overflow-y:auto;display:none;padding-bottom:96px}
+.prodp.on{display:block}
+.prodp-in{max-width:520px;margin:0 auto;padding:10px 14px 30px}
+@media(min-width:900px){ .prodp-in{max-width:620px} }
+.phd{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:10px;padding:8px 0 10px;background:linear-gradient(180deg,rgba(5,8,5,.97),rgba(5,8,5,.72) 70%,transparent)}
+.phd .pt{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.02em;flex:1;text-align:center;padding-right:38px}
+.pban{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/8.2;display:grid;place-items:center;border:1px solid rgba(255,255,255,.1)}
+.pban .mark{font-size:64px;font-weight:900;letter-spacing:-.06em;color:rgba(255,255,255,.95);text-shadow:0 8px 30px rgba(0,0,0,.55);z-index:2}
+.pban .art{width:72%;height:auto;z-index:2;filter:drop-shadow(0 8px 22px rgba(0,0,0,.55))}
+.pban .art text{font-family:'Arial Black',Arial,Helvetica,sans-serif}
+.pban .sheen{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 0%, rgba(255,255,255,.3), transparent 58%)}
+.pban .scan{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px);background-size:100% 6px;opacity:.5}
+.pmeta{margin-top:16px;font-size:11px;font-weight:900;letter-spacing:.14em;color:var(--amber)}
+.ptitle{margin:6px 0 0;font-size:27px;line-height:1.08;font-weight:900;letter-spacing:-.04em}
+.psub2{margin-top:6px;font-size:13px;color:var(--muted);font-weight:600}
+.psub2 b{color:#fff}
+.ppbig{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-top:14px}
+.ppbig .old{font-size:13.5px;color:var(--muted-2);text-decoration:line-through;font-weight:700}
+.ppbig .offb{padding:3px 9px;border-radius:999px;font-size:11px;font-weight:900;background:rgba(16,255,112,.14);color:#3BFF95;border:1px solid rgba(16,255,112,.42)}
+.ppbig b{font-size:34px;font-weight:900;letter-spacing:-.045em;line-height:1}
+.ppbig i{font-style:normal;font-size:12px;color:var(--muted);font-weight:600}
+.popts-head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 9px}
+.popts-head b{font-size:11px;font-weight:900;letter-spacing:.13em;color:var(--muted)}
+.popts-head span{font-size:11.5px;color:var(--muted-2);font-weight:600}
+.popts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.popt{position:relative;text-align:left;padding:13px 12px 12px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:#fff;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;gap:2px;transition:.18s}
+.popt:hover{border-color:rgba(16,255,112,.35)}
+.popt.on{border-color:rgba(16,255,112,.8);background:rgba(16,255,112,.09);box-shadow:0 0 22px rgba(16,255,112,.18), inset 0 1px 0 rgba(255,255,255,.08)}
+.popt .pchk{position:absolute;top:10px;right:10px;width:21px;height:21px;border-radius:50%;border:1.5px solid rgba(255,255,255,.18);display:grid;place-items:center;font-size:12px;font-weight:900;color:transparent}
+.popt.on .pchk{background:linear-gradient(180deg,#25FF85,#0BD45F);border-color:transparent;color:#04210F}
+.popt .pn{font-size:14px;font-weight:900;letter-spacing:-.01em;padding-right:24px}
+.popt .po{font-size:11px;color:var(--muted-2);text-decoration:line-through;font-weight:700;margin-top:6px}
+.popt .po b{color:#FCD79A;text-decoration:none;margin-left:5px;font-weight:800}
+.popt .pp{font-size:19px;font-weight:900;letter-spacing:-.03em}
+.popt .pdays{font-size:11px;color:var(--muted);font-weight:600}
+.pnotice{margin-top:16px;border-radius:15px;padding:12px 14px;border:1px solid rgba(245,158,11,.34);background:rgba(245,158,11,.07);font-size:12.5px;line-height:1.55;color:#E9E2D5;font-weight:500}
+.pnotice b{display:block;font-size:10.5px;letter-spacing:.14em;color:#FCD79A;margin-bottom:4px}
+.buybig{width:100%;margin-top:16px;padding:16px;border-radius:15px;border:none;cursor:pointer;font-family:inherit;font-weight:900;font-size:15px;background:linear-gradient(180deg,#25FF85,#0BD45F);color:#04210F;box-shadow:0 0 30px rgba(16,255,112,.42), inset 0 1px 0 rgba(255,255,255,.45)}
+.addcart{width:100%;margin-top:10px;padding:14px;border-radius:15px;border:1px solid var(--line-green);background:rgba(16,255,112,.07);color:#B9FFD3;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.ppay{margin:14px 0 0;text-align:center;font-size:11.5px;color:var(--muted-2);font-weight:600}
+.ppay b{color:var(--muted)}
+.pinfo{margin-top:16px;border-radius:16px;border:1px solid var(--line);overflow:hidden;background:rgba(255,255,255,.02)}
+.pinfo .pi{display:flex;gap:12px;padding:13px 14px;border-bottom:1px solid var(--line)}
+.pinfo .pi:last-child{border-bottom:none}
+.pinfo .pi>span{flex:0 0 68px;font-size:10px;letter-spacing:.12em;font-weight:900;color:var(--muted-2);padding-top:3px}
+.pinfo .pi b{display:block;font-size:13.5px;font-weight:800}
+.pinfo .pi p{margin:3px 0 0;font-size:12px;color:var(--muted);line-height:1.45}
+.pbar{position:fixed;left:0;right:0;bottom:0;z-index:113;display:none;justify-content:center;padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:rgba(5,9,6,.95);backdrop-filter:blur(16px);border-top:1px solid rgba(16,255,112,.26)}
+.prodp.on .pbar{display:flex}
+.pbar-in{width:100%;max-width:520px;display:flex;align-items:center;gap:11px}
+@media(min-width:900px){ .pbar-in{max-width:620px} }
+.pbar .th{width:46px;height:46px;border-radius:12px;flex:0 0 46px;display:grid;place-items:center;overflow:hidden;font-weight:900;font-size:13px;color:#fff}
+.pbar .tx{flex:1;min-width:0}
+.pbar .tx b{display:block;font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar .tx span{font-size:12px;color:#3BFF95;font-weight:900}
+.pbar .buy2{padding:13px 22px;border-radius:14px;border:none;cursor:pointer;font-family:inherit;font-weight:900;font-size:14px;background:linear-gradient(180deg,#25FF85,#0BD45F);color:#04210F;box-shadow:0 0 24px rgba(16,255,112,.42), inset 0 1px 0 rgba(255,255,255,.45)}
+.price .from{font-size:10px;color:var(--muted);font-weight:700}
+
 /* ---------- SEARCH ---------- */
 .searchbox{
   position:fixed;left:50%;top:16px;transform:translate(-50%,-140%);width:min(480px,92vw);z-index:110;
@@ -669,6 +728,27 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
   </div>
 </aside>
 
+<!-- ======= PÁGINA DO PRODUTO ======= -->
+<div class="prodp" id="prodp">
+  <div class="prodp-in">
+    <div class="phd">
+      <button class="icon-btn" id="prodBack" aria-label="Voltar" style="width:38px;height:38px">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <span class="pt">Detalhes do produto</span>
+    </div>
+    <div class="pban" id="prodBan"></div>
+    <div id="prodBody"></div>
+  </div>
+  <div class="pbar">
+    <div class="pbar-in">
+      <div class="th" id="prodBarTh"></div>
+      <div class="tx" id="prodBarTx"></div>
+      <button class="buy2" id="prodBar">Comprar →</button>
+    </div>
+  </div>
+</div>
+
 <!-- ======= PIX MODAL ======= -->
 <div class="pixmodal" id="pixModal">
   <div class="pixcard">
@@ -709,26 +789,48 @@ const COMMUNITY_LINK = "https://t.me/+cMJW-oRIo1c2YTJh";
 const WORKER_URL = "https://cisinho-streamings.alvesjose86465.workers.dev";
 
 /* ---------------- ARTES DOS CARDS (SVG, sem depender de imagem externa) ---------------- */
-const ART = {
-"Netflix Premium 4K": `<svg class="art" viewBox="0 0 160 100"><text x="80" y="58" text-anchor="middle" font-family="Impact,'Arial Black',sans-serif" font-size="34" fill="#fff" letter-spacing="1.5">NETFLIX</text><rect x="56" y="68" width="48" height="17" rx="8.5" fill="rgba(0,0,0,.38)"/><text x="80" y="81" text-anchor="middle" font-family="Arial" font-size="10" font-weight="900" fill="#fff" letter-spacing="1">4K HDR</text></svg>`,
-"Netflix Padrão": `<svg class="art" viewBox="0 0 160 100"><text x="80" y="58" text-anchor="middle" font-family="Impact,'Arial Black',sans-serif" font-size="30" fill="#fff" letter-spacing="1.2">NETFLIX</text><rect x="52" y="68" width="56" height="17" rx="8.5" fill="rgba(0,0,0,.38)"/><text x="80" y="81" text-anchor="middle" font-family="Arial" font-size="10" font-weight="900" fill="#fff" letter-spacing="1">FULL HD</text></svg>`,
-"Disney+ Premium": `<svg class="art" viewBox="0 0 160 100"><path d="M24 54 Q80 20 136 54" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><text x="80" y="80" text-anchor="middle" font-family="'Brush Script MT','Segoe Script',Georgia,cursive" font-size="33" font-style="italic" fill="#fff">Disney+</text></svg>`,
-"HBO Max": `<svg class="art" viewBox="0 0 160 100"><rect x="46" y="18" width="68" height="28" rx="6" fill="#fff"/><text x="80" y="40" text-anchor="middle" font-family="Arial" font-weight="900" font-size="19" fill="#1A0B33" letter-spacing=".5">HBO</text><text x="80" y="76" text-anchor="middle" font-family="Arial" font-weight="900" font-size="28" fill="#fff" letter-spacing="-.5">max</text></svg>`,
-"Prime Video": `<svg class="art" viewBox="0 0 160 100"><text x="80" y="48" text-anchor="middle" font-family="Arial" font-weight="700" font-size="23" fill="#fff">prime video</text><path d="M44 58 q30 17 60 3" stroke="#FFB000" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M96 57 l13 4 l-11 7 z" fill="#FFB000"/></svg>`,
-"Globoplay + Canais": `<svg class="art" viewBox="0 0 160 100"><text x="80" y="50" text-anchor="middle" font-family="Arial" font-weight="900" font-size="21" fill="#fff" letter-spacing="-1">globoplay</text><rect x="42" y="60" width="76" height="19" rx="9.5" fill="rgba(0,0,0,.34)"/><text x="80" y="73" text-anchor="middle" font-family="Arial" font-size="9.5" font-weight="800" fill="#fff" letter-spacing="1.1">CANAIS AO VIVO</text></svg>`,
-"Paramount+": `<svg class="art" viewBox="0 0 160 100"><path d="M60 42 L80 14 L100 42 Z" fill="#fff" opacity=".95"/><path d="M52 42 q28 -12 56 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/><text x="80" y="70" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="19" fill="#fff">Paramount+</text></svg>`,
-"Apple TV+": `<svg class="art" viewBox="0 0 160 100"><path d="M70 30 q3 -11 15 -13 q-1 11 -12 15 z" fill="#fff" opacity=".9"/><text x="80" y="66" text-anchor="middle" font-family="Arial" font-weight="300" font-size="36" fill="#fff">tv+</text></svg>`,
-"Telecine": `<svg class="art" viewBox="0 0 160 100"><text x="72" y="58" text-anchor="middle" font-family="Arial" font-weight="800" font-size="21" fill="#fff">telecine</text><path d="M124 44 l20 14 l-20 14 z" fill="#fff" opacity=".9"/></svg>`,
-"Crunchyroll": `<svg class="art" viewBox="0 0 160 100"><circle cx="36" cy="44" r="15" fill="none" stroke="#fff" stroke-width="4" opacity=".9"/><path d="M32 37 l11 7 l-11 7 z" fill="#fff"/><text x="98" y="51" text-anchor="middle" font-family="Arial" font-weight="800" font-size="17" fill="#fff">crunchyroll</text></svg>`,
-"Discovery+": `<svg class="art" viewBox="0 0 160 100"><circle cx="34" cy="42" r="13" fill="none" stroke="#fff" stroke-width="3"/><path d="M34 29 v26 M21 42 h26" stroke="#fff" stroke-width="2" opacity=".75"/><text x="98" y="50" text-anchor="middle" font-family="Arial" font-weight="900" font-size="18" fill="#fff">Discovery+</text></svg>`,
-"Premiere FC": `<svg class="art" viewBox="0 0 160 100"><text x="80" y="44" text-anchor="middle" font-family="Arial" font-weight="900" font-size="18" fill="#fff" letter-spacing="2">PREMIERE</text><rect x="58" y="54" width="44" height="23" rx="11.5" fill="#fff"/><text x="80" y="71" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="#0B2B3D">FC</text></svg>`,
-"Star+": `<svg class="art" viewBox="0 0 160 100"><path d="M48 20 l7 16 l17 2 l-13 12 l3 17 l-14 -9 l-14 9 l3 -17 l-13 -12 l17 -2 z" fill="#fff" opacity=".92"/><text x="106" y="58" text-anchor="middle" font-family="Arial" font-weight="800" font-size="26" fill="#fff">Star+</text></svg>`,
-"DAZN": `<svg class="art" viewBox="0 0 160 100"><text x="80" y="62" text-anchor="middle" font-family="Arial" font-weight="900" font-style="italic" font-size="36" fill="#fff" letter-spacing="3">DAZN</text></svg>`,
-"Combo Netflix + Disney+": `<svg class="art" viewBox="0 0 160 100"><text x="80" y="42" text-anchor="middle" font-family="Arial" font-weight="900" font-size="21" fill="#fff">COMBO</text><text x="80" y="66" text-anchor="middle" font-family="Arial" font-weight="800" font-size="11.5" fill="#fff" opacity=".92">NETFLIX + DISNEY+</text></svg>`,
-"Combo Max + Prime Video": `<svg class="art" viewBox="0 0 160 100"><text x="80" y="42" text-anchor="middle" font-family="Arial" font-weight="900" font-size="21" fill="#fff">COMBO</text><text x="80" y="66" text-anchor="middle" font-family="Arial" font-weight="800" font-size="11" fill="#fff" opacity=".92">MAX + PRIME VIDEO</text></svg>`,
-"Combo Globoplay + Premiere": `<svg class="art" viewBox="0 0 160 100"><text x="80" y="42" text-anchor="middle" font-family="Arial" font-weight="900" font-size="21" fill="#fff">COMBO</text><text x="80" y="66" text-anchor="middle" font-family="Arial" font-weight="800" font-size="10" fill="#fff" opacity=".92">GLOBOPLAY + PREMIERE</text></svg>`,
-"IPTV Cisinho": `<svg class="art" viewBox="0 0 160 100"><rect x="42" y="16" width="76" height="48" rx="9" fill="rgba(0,0,0,.32)" stroke="#fff" stroke-width="2.5"/><path d="M62 74 l-9 11 M98 74 l9 11" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="80" y="49" text-anchor="middle" font-family="Arial" font-weight="900" font-size="22" fill="#fff" letter-spacing="1">IPTV</text></svg>`
-};
+const ART = (() => {
+  /* Cada arte: painel de vidro + brilho na cor da marca + nome pequeno + nome grande + selo */
+  const mk = (gid, accent, small, big, badge) => {
+    const n = big.length;
+    const fs = n <= 4 ? 30 : n <= 6 ? 27 : n <= 8 ? 23 : n <= 10 ? 20 : n <= 13 ? 17 : 15;
+    const bw = badge ? Math.round(badge.length * 5.2 + 14) : 0;
+    return `<svg class="art" viewBox="0 0 160 100" aria-hidden="true">`
+      + `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">`
+      + `<stop offset="0" stop-color="#fff" stop-opacity=".3"/>`
+      + `<stop offset=".55" stop-color="#fff" stop-opacity=".05"/>`
+      + `<stop offset="1" stop-color="#fff" stop-opacity="0"/>`
+      + `</linearGradient></defs>`
+      + `<rect x="7" y="5" width="146" height="90" rx="20" fill="url(#${gid})" stroke="#fff" stroke-opacity=".17"/>`
+      + `<circle cx="136" cy="12" r="38" fill="${accent}" opacity=".22"/>`
+      + `<circle cx="22" cy="94" r="32" fill="${accent}" opacity=".16"/>`
+      + (small ? `<text x="80" y="30" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" font-size="8.5" font-weight="700" letter-spacing="2.4" fill="${accent}">${small}</text>` : "")
+      + `<text x="80" y="${badge ? 61 : 67}" text-anchor="middle" style="font-family:'Arial Black',Arial,sans-serif" font-size="${fs}" font-weight="900" fill="#fff">${big}</text>`
+      + (badge ? `<rect x="${80 - bw / 2}" y="69" width="${bw}" height="17" rx="8.5" fill="rgba(0,0,0,.36)" stroke="#fff" stroke-opacity=".22"/>`
+        + `<text x="80" y="81.5" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" font-size="8.5" font-weight="800" letter-spacing="1" fill="#fff">${badge}</text>` : "")
+      + `</svg>`;
+  };
+  return {
+    "Netflix Premium 4K":        mk("ag01", "#FF4B42", "STREAMING", "NETFLIX", "4K HDR"),
+    "Netflix Padrão":            mk("ag02", "#FF4B42", "STREAMING", "NETFLIX", "FULL HD"),
+    "Disney+ Premium":           mk("ag03", "#6C93FF", "STREAMING", "Disney+", "PREMIUM"),
+    "HBO Max":                   mk("ag04", "#B983FF", "STREAMING", "HBO max", "SÉRIES E FILMES"),
+    "Prime Video":               mk("ag05", "#38BDF8", "STREAMING", "prime video", "CATÁLOGO COMPLETO"),
+    "Globoplay + Canais":        mk("ag06", "#FF6B7F", "STREAMING", "globoplay", "CANAIS AO VIVO"),
+    "Paramount+":                mk("ag07", "#4E8CFF", "STREAMING", "Paramount+", "FILMES E SÉRIES"),
+    "Apple TV+":                 mk("ag08", "#D5D9DE", "STREAMING", "Apple TV+", "ORIGINALS"),
+    "Telecine":                  mk("ag09", "#4CC3EE", "STREAMING", "TELECINE", "FILMES DE CINEMA"),
+    "Crunchyroll":               mk("ag10", "#FF8A3D", "STREAMING", "crunchyroll", "ANIMES"),
+    "Discovery+":                mk("ag11", "#45C1F0", "STREAMING", "Discovery+", "DOCUMENTÁRIOS"),
+    "Premiere FC":               mk("ag12", "#4CC7F5", "FUTEBOL", "PREMIERE", "JOGOS AO VIVO"),
+    "Star+":                     mk("ag13", "#6E9BFF", "ESPORTES", "STAR+", "ESPN E SÉRIES"),
+    "DAZN":                      mk("ag14", "#B6F04A", "ESPORTES", "DAZN", "AO VIVO"),
+    "Combo Netflix + Disney+":   mk("ag15", "#7DFFB8", "2 EM 1", "COMBO", "NETFLIX + DISNEY+"),
+    "Combo Max + Prime Video":   mk("ag16", "#7DFFB8", "2 EM 1", "COMBO", "MAX + PRIME VIDEO"),
+    "Combo Globoplay + Premiere":mk("ag17", "#7DFFB8", "2 EM 1", "COMBO", "GLOBOPLAY + PREMIERE"),
+    "IPTV Cisinho":              mk("ag18", "#FFD24A", "CISINHO STREAMINGS", "IPTV", "CANAIS AO VIVO 24H")
+  };
+})();
 
 /* ---------------- DADOS ---------------- */
 /* IPTV: três planos — o cliente escolhe dentro do próprio card */
@@ -764,7 +866,7 @@ const CAT_TITLES = {
   filmes:["Filmes & Séries","Netflix, Disney+, Max, Prime e mais"],
   esportes:["Esportes ao vivo","Futebol e campeonatos com entrega automática"],
   combos:["Combos","Dois streamings em um único pagamento"],
-  iptv:["IPTV","Canais, filmes e futebol ao vivo — escolha o plano no card"]
+  iptv:["IPTV","Canais, filmes e futebol ao vivo — toque no card e escolha o plano"]
 };
 
 /* ---------------- ESTADO ---------------- */
@@ -790,16 +892,9 @@ function render(){
   grid.innerHTML = list.map(p => {
     const idx = PRODUCTS.indexOf(p);
     const hasOpts = !!p.opts;
-    const si = hasOpts ? (sel[idx] || 0) : 0;
-    const op = hasOpts ? p.opts[si] : null;
-    const price = hasOpts ? op.p : p.p;
-    const old = hasOpts ? (op.o > op.p ? op.o : 0) : p.o;
-    const off = (hasOpts && old) ? Math.round((1 - price / old) * 100) : 0;
-    const unit = hasOpts ? op.s : "mês";
-    const optsHtml = hasOpts ? `
-        <div class="opts">
-          ${p.opts.map((x, k) => `<button class="opt ${k === si ? "on" : ""}" data-opt="${idx}:${k}"><b>${x.k}</b><span>${x.t}</span></button>`).join("")}
-        </div>` : "";
+    const price = hasOpts ? p.opts[0].p : p.p;
+    const old = hasOpts ? 0 : p.o;
+    const off = old ? Math.round((1 - price / old) * 100) : 0;
     return `
     <article class="card" data-i="${idx}">
       <div class="thumb" style="background:${p.g}">
@@ -810,16 +905,16 @@ function render(){
       </div>
       <div class="pbody">
         <div class="pname">${p.n}</div>
-        <div class="pdesc">${p.d}</div>${optsHtml}
+        <div class="pdesc">${p.d}</div>
         <div class="pfoot">
           <div class="price">
-            ${old ? `<span class="old">${brl(old)}</span>` : ""}
-            <span class="now">${brl(price)}<span>/${unit}</span></span>
-            ${off > 0 ? `<span class="off">-${off}% OFF</span>` : ""}
+            ${hasOpts ? `<span class="from">a partir de</span>` : (old ? `<span class="old">${brl(old)}</span>` : "")}
+            <span class="now">${brl(price)}<span>/mês</span></span>
+            ${!hasOpts && off > 0 ? `<span class="off">-${off}% OFF</span>` : ""}
           </div>
-          <button class="add" data-add="${idx}:${si}" aria-label="Adicionar ${p.n}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-          </button>
+          ${hasOpts
+            ? `<button class="add" data-open="${idx}" aria-label="Ver planos de ${p.n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>`
+            : `<button class="add" data-add="${idx}:0" aria-label="Adicionar ${p.n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`}
         </div>
       </div>
     </article>
@@ -905,8 +1000,14 @@ grid.addEventListener("click", e => {
     const [i, k] = btn.dataset.add.split(":").map(Number);
     addToCart(i, k || 0); return;
   }
+  const open = e.target.closest("[data-open]");
+  if(open){ e.stopPropagation(); openProd(+open.dataset.open); return; }
   const card = e.target.closest(".card");
-  if(card){ const i = +card.dataset.i; addToCart(i, sel[i] || 0); }
+  if(card){
+    const i = +card.dataset.i;
+    if(PRODUCTS[i].opts) return openProd(i);
+    addToCart(i, 0);
+  }
 });
 
 document.getElementById("dlist").addEventListener("click", e => {
@@ -975,6 +1076,81 @@ document.getElementById("payBtn").onclick = () => {
   toast("Abrindo o WhatsApp com seu pedido…");
   setTimeout(() => window.open(link, "_blank"), 350);
 };
+
+/* ---------------- PÁGINA DO PRODUTO ---------------- */
+const prodp = document.getElementById("prodp");
+let prodIdx = -1, prodSel = 0;
+
+function openProd(i){
+  if(!PRODUCTS[i]) return;
+  prodIdx = i; prodSel = sel[i] || 0;
+  renderProd();
+  prodp.classList.add("on");
+  prodp.scrollTop = 0;
+  document.body.style.overflow = "hidden";
+}
+function closeProd(){
+  prodp.classList.remove("on");
+  document.body.style.overflow = "";
+}
+function renderProd(){
+  const p = PRODUCTS[prodIdx]; if(!p) return;
+  const opts = p.opts || [];
+  const op = opts[prodSel] || {k:"", t:"", p:p.p, o:0};
+  const old = op.o > op.p ? op.o : 0;
+  const off = old ? Math.round((1 - op.p / old) * 100) : 0;
+  const ban = document.getElementById("prodBan");
+  ban.style.background = p.g;
+  ban.innerHTML = `<div class="sheen"></div><div class="scan"></div><span class="mark">${ART[p.n] || p.m}</span>`;
+  document.getElementById("prodBody").innerHTML = `
+    <div class="pmeta">/ ${(p.cat || "assinaturas").toUpperCase()}</div>
+    <h1 class="ptitle">${p.n}</h1>
+    <div class="psub2">Plano <b>${op.k}</b> · ${op.t}</div>
+    <div class="ppbig">
+      ${old ? `<span class="old">${brl(old)}</span><span class="offb">-${off}% OFF</span>` : ""}
+      <b>${brl(op.p)}</b><i>à vista no Pix</i>
+    </div>
+    <div class="popts-head"><b>ESCOLHA SUA OPÇÃO</b><span>${opts.length} ${opts.length === 1 ? "opção" : "opções"}</span></div>
+    <div class="popts">
+      ${opts.map((x, k) => {
+        const o2 = x.o > x.p ? x.o : 0;
+        const d2 = o2 ? Math.round((1 - x.p / o2) * 100) : 0;
+        return `<button class="popt ${k === prodSel ? "on" : ""}" data-pop="${k}">
+          <span class="pchk">✓</span>
+          <span class="pn">${x.k}</span>
+          ${o2 ? `<span class="po">${brl(o2)}<b>-${d2}%</b></span>` : `<span class="po" style="text-decoration:none"> </span>`}
+          <span class="pp">${brl(x.p)}</span>
+          <span class="pdays">${x.t}</span>
+        </button>`;
+      }).join("")}
+    </div>
+    <div class="pnotice"><b>AVISO</b>Não trabalhamos aos domingos. Suporte e entregas manuais voltam na segunda-feira às 8h. Entregas automáticas seguem normalmente.</div>
+    <button class="buybig" id="prodBuy">🛒 Comprar agora →</button>
+    <button class="addcart" id="prodAdd">+ Adicionar ao carrinho</button>
+    <p class="ppay">Pague com <b>PIX</b> · <b>MERCADO PAGO</b></p>
+    <div class="pinfo">
+      <div class="pi"><span>PIX</span><div><b>Pagamento via Pix</b><p>Confirmação automática na tela</p></div></div>
+      <div class="pi"><span>ENTREGA</span><div><b>Entrega automática</b><p>Acesso liberado após a confirmação</p></div></div>
+      <div class="pi"><span>SUPORTE</span><div><b>Suporte Cisinho</b><p>Seg. a sáb., 8h às 23h — pelo WhatsApp</p></div></div>
+    </div>`;
+  document.getElementById("prodBarTh").style.background = p.g;
+  document.getElementById("prodBarTh").innerHTML = p.m;
+  document.getElementById("prodBarTx").innerHTML = `<b>${p.n} • ${op.k}</b><span>${brl(op.p)}</span>`;
+}
+function pagarAgora(i, k){
+  addToCart(i, k || 0);
+  closeProd();
+  toast("Abrindo o Pix…");
+  setTimeout(gerarPix, 200);
+}
+document.getElementById("prodBack").onclick = closeProd;
+prodp.addEventListener("click", e => {
+  const o = e.target.closest("[data-pop]");
+  if(o){ prodSel = +o.dataset.pop; sel[prodIdx] = prodSel; renderProd(); return; }
+  if(e.target.closest("#prodBuy") || e.target.closest("#prodBar")){ e.stopPropagation(); pagarAgora(prodIdx, prodSel); return; }
+  if(e.target.closest("#prodAdd")){ addToCart(prodIdx, prodSel); closeProd(); openCart(); return; }
+});
+document.addEventListener("keydown", e => { if(e.key === "Escape" && prodp.classList.contains("on")) closeProd(); });
 
 /* ---------------- PIX (Mercado Pago via Worker) ---------------- */
 const pixModal = document.getElementById("pixModal");
