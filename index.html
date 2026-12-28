@@ -526,6 +526,70 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
 }
 .toast.on{transform:translate(-50%,0)}
 .hide{display:none !important}
+
+/* ---------- OFERTA BOAS-VINDAS ---------- */
+.offer{margin-top:26px;border-radius:var(--r-lg);padding:22px 18px;text-align:center;
+  border:1px solid rgba(245,158,11,.34);
+  background:
+    radial-gradient(460px 220px at 50% 0%, rgba(245,158,11,.20), transparent 70%),
+    linear-gradient(160deg, rgba(255,255,255,.055), rgba(255,255,255,.012));
+  box-shadow:0 0 50px rgba(245,158,11,.12), inset 0 1px 0 rgba(255,255,255,.07)}
+.offer .ok{display:inline-block;padding:5px 12px;border-radius:999px;font-size:10.5px;font-weight:900;
+  letter-spacing:.08em;text-transform:uppercase;color:#FFD79A;border:1px solid rgba(245,158,11,.55);background:rgba(50,26,0,.6)}
+.offer h3{margin:12px 0 6px;font-size:22px;font-weight:900;letter-spacing:-.03em}
+.offer .osub{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+.pricebox{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:16px 0 6px}
+.pricebox .from{font-size:12.5px;color:var(--muted-2);text-decoration:line-through;font-weight:700;margin-bottom:6px}
+.pricebox .now{font-size:42px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.pricebox .now small{font-size:14px;color:var(--muted);font-weight:700;letter-spacing:0}
+.feat{list-style:none;margin:16px 0 18px;padding:0;display:grid;grid-template-columns:1fr;gap:9px;text-align:left}
+@media(min-width:420px){.feat{grid-template-columns:1fr 1fr}}
+.feat li{font-size:12.5px;font-weight:600;display:flex;gap:8px;align-items:flex-start;line-height:1.35;color:#E5E7EB}
+.feat li i{flex:0 0 auto;width:15px;height:15px;margin-top:1px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(16,255,112,.16);color:#3BFF95;font-size:9px;font-style:normal;font-weight:900}
+.offer .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.offer .fine{margin:12px 0 0;font-size:11.5px;color:var(--muted-2)}
+
+/* ---------- AVALIAÇÕES ---------- */
+.reviews{margin-top:26px}
+.rev-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.rev-head h2{margin:0;font-size:20px;font-weight:900;letter-spacing:-.03em}
+.rev-head span{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.rev-grid{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:440px){.rev-grid{grid-template-columns:1fr 1fr}}
+.rev{padding:14px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--glass)}
+.rev .stars{color:#FFD24A;font-size:12px;letter-spacing:2px}
+.rev p{margin:7px 0 10px;font-size:13px;line-height:1.45;color:#E5E7EB}
+.rev .who{display:flex;align-items:center;gap:8px}
+.rev .av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:900;
+  background:linear-gradient(180deg,#1BFF7E,#0BD45F);color:#04210F}
+.rev .who b{font-size:12.5px;font-weight:800}
+.rev .who em{font-style:normal;font-size:11px;color:var(--muted-2);margin-left:auto}
+
+/* ---------- FAQ ---------- */
+.faq{margin-top:26px}
+.faq h2{margin:0 0 4px;font-size:20px;font-weight:900;letter-spacing:-.03em}
+.faq .fsub{margin:0 0 12px;font-size:12.5px;color:var(--muted)}
+.faq details{border:1px solid var(--line);background:var(--glass);border-radius:var(--r-sm);padding:0 14px;margin-bottom:8px}
+.faq details[open]{border-color:var(--line-green);background:var(--glass-2)}
+.faq summary{list-style:none;cursor:pointer;padding:14px 0;font-size:13.5px;font-weight:800;
+  display:flex;justify-content:space-between;gap:10px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:#3BFF95;font-size:18px;font-weight:900;line-height:1}
+.faq details[open] summary::after{content:"\2013"}
+.faq details p{margin:0 0 14px;font-size:13px;line-height:1.5;color:var(--muted)}
+
+/* ---------- CTA FINAL ---------- */
+.finalcta{margin-top:26px;border-radius:var(--r-lg);padding:26px 20px;text-align:center;
+  border:1px solid rgba(16,255,112,.34);
+  background:
+    radial-gradient(520px 240px at 50% 0%, rgba(16,255,112,.22), transparent 70%),
+    linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.012));
+  box-shadow:0 0 56px rgba(16,255,112,.14), inset 0 1px 0 rgba(255,255,255,.08)}
+.finalcta h3{margin:0 0 8px;font-size:23px;font-weight:900;letter-spacing:-.03em}
+.finalcta p{margin:0 0 16px;font-size:13.5px;color:var(--muted);line-height:1.5}
+.finalcta .frow{display:flex;flex-direction:column;gap:10px;align-items:center}
+
 </style>
 </head>
 <body>
@@ -723,6 +787,82 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
         Falar no WhatsApp
       </button>
       <button class="btn-ghost" id="catalogBtn">Ver catálogo completo</button>
+    </div>
+  </section>
+
+
+  <!-- ======= OFERTA DE BOAS-VINDAS ======= -->
+  <section class="offer" id="oferta">
+    <span class="ok">Oferta de boas-vindas</span>
+    <h3>Um plano com tudo incluso</h3>
+    <p class="osub">IPTV Cisinho — canais ao vivo, filmes, séries e futebol. Ativação após o pagamento no Pix.</p>
+    <div class="pricebox">
+      <span class="from">de R$ 420,00</span>
+      <span class="now">R$ 180<small>/ano</small></span>
+    </div>
+    <span class="off2">-57% no plano anual</span>
+    <ul class="feat">
+      <li><i>&#10003;</i>Canais ao vivo 24h</li>
+      <li><i>&#10003;</i>Filmes, séries e futebol</li>
+      <li><i>&#10003;</i>Pagamento no Pix</li>
+      <li><i>&#10003;</i>Entrega após o pagamento</li>
+      <li><i>&#10003;</i>Suporte seg. a sáb., 8h às 23h</li>
+      <li><i>&#10003;</i>Sem fidelidade: renove quando quiser</li>
+    </ul>
+    <div class="row">
+      <button class="btn-wa" id="offerWa">Quero meu acesso agora</button>
+      <button class="btn-ghost" id="offerPlans">Ver planos do IPTV</button>
+    </div>
+    <p class="fine">Planos: Mensal R$ 35,00 • Trimestral R$ 75,00 • Anual R$ 180,00</p>
+  </section>
+
+  <!-- ======= AVALIAÇÕES ======= -->
+  <!-- ATENÇÃO: os textos abaixo são EXEMPLOS de estrutura. Troque pelos depoimentos reais dos clientes. -->
+  <section class="reviews" id="avaliacoes">
+    <div class="rev-head">
+      <h2>Quem assina, recomenda</h2>
+      <span>★★★★★</span>
+    </div>
+    <div class="rev-grid" id="revGrid"></div>
+  </section>
+
+  <!-- ======= FAQ ======= -->
+  <section class="faq" id="faq">
+    <h2>Perguntas frequentes</h2>
+    <p class="fsub">Tire suas dúvidas antes de chamar no WhatsApp.</p>
+    <details>
+      <summary>Como recebo o acesso depois de pagar?</summary>
+      <p>O pagamento é confirmado no Pix e o acesso é liberado em seguida. Se o pagamento cair fora do horário de atendimento, a entrega é concluída na próxima abertura: seg. a sáb., das 8h às 23h.</p>
+    </details>
+    <details>
+      <summary>Quais as formas de pagamento?</summary>
+      <p>Pix pelo próprio site (QR Code do Mercado Pago) ou pedido enviado pelo WhatsApp.</p>
+    </details>
+    <details>
+      <summary>Preciso de alguma aparelho especial?</summary>
+      <p>Não. Você assiste pelo celular, computador, smart TV ou TV Box, usando o aplicativo ou o acesso que a gente envia.</p>
+    </details>
+    <details>
+      <summary>Qual a diferença entre os planos do IPTV?</summary>
+      <p>É o tempo do plano: Mensal (30 dias) R$ 35,00, Trimestral (90 dias) R$ 75,00 e Anual (365 dias) R$ 180,00. Quanto maior o prazo, menor o valor por mês.</p>
+    </details>
+    <details>
+      <summary>Vocês atendem aos domingos?</summary>
+      <p>O atendimento e as entregas manuais funcionam de segunda a sábado, das 8h às 23h. Entregas automáticas seguem normalmente todos os dias.</p>
+    </details>
+    <details>
+      <summary>E se o streaming não funcionar?</summary>
+      <p>Chame no WhatsApp que a gente verifica e resolve. Nossa garantia cobre problemas de acesso no período do seu plano.</p>
+    </details>
+  </section>
+
+  <!-- ======= CTA FINAL ======= -->
+  <section class="finalcta">
+    <h3>Comece a assistir hoje</h3>
+    <p>Escolha sua assinatura, pague no Pix e receba o acesso. Resposta rápida no WhatsApp.</p>
+    <div class="frow">
+      <button class="btn-wa" id="finalWa">Falar no WhatsApp</button>
+      <button class="btn-ghost" id="finalTop">Ver as assinaturas</button>
     </div>
   </section>
 
@@ -1314,6 +1454,41 @@ setInterval(() => setSlide(slide + 1), 7000);
 /* init */
 render();
 renderCart();
+</script>
+<script>
+/* ---------------- AVALIAÇÕES (EXEMPLOS — troque pelos textos reais) ---------------- */
+const REVIEWS = [
+  {t:"Entrega rápida e imagem ótima. Assisti o jogo do meu time sem travar.", n:"Marcos A.", c:"Manaus, AM"},
+  {t:"Paguei no Pix e o acesso chegou em minutos. Recomendo.", n:"Juliana S.", c:"Manaus, AM"},
+  {t:"Atendimento educado no WhatsApp, tirou todas as minhas dúvidas antes de eu pagar.", n:"Rafael M.", c:"Amazonas"},
+  {t:"Renovei o plano anual porque compensa demais o preço.", n:"Patrícia L.", c:"Manaus, AM"},
+  {t:"Tem filme, série e futebol num lugar só. Economizei cortando outras assinaturas.", n:"Diego C.", c:"Manaus, AM"},
+  {t:"Funcionou na TV de casa e no celular. Explicaram direitinho como instalar.", n:"Aline R.", c:"Amazonas"}
+];
+(function(){
+  var box = document.getElementById("revGrid");
+  if(!box) return;
+  box.innerHTML = REVIEWS.map(function(r){
+    var ini = r.n.trim().charAt(0).toUpperCase();
+    return '<div class="rev"><div class="stars">★★★★★</div><p>' + r.t + '</p>'
+      + '<div class="who"><span class="av">' + ini + '</span><b>' + r.n + '</b><em>' + r.c + '</em></div></div>';
+  }).join("");
+  var ow = document.getElementById("offerWa");
+  if(ow) ow.onclick = function(){
+    window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent("Olá! Quero o plano anual do IPTV Cisinho (R$ 180,00)."), "_blank");
+  };
+  var op = document.getElementById("offerPlans");
+  if(op) op.onclick = function(){
+    var i = PRODUCTS.findIndex(function(x){ return x.cat === "iptv"; });
+    if(i >= 0 && typeof openProd === "function") openProd(i);
+  };
+  var fw = document.getElementById("finalWa");
+  if(fw) fw.onclick = function(){
+    window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(WHATSAPP_MSG), "_blank");
+  };
+  var ft = document.getElementById("finalTop");
+  if(ft) ft.onclick = function(){ location.hash = "#grid"; document.getElementById("grid").scrollIntoView(); };
+})();
 </script>
 </body>
 </html>
