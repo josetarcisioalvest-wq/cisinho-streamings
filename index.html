@@ -486,6 +486,22 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
 .pbar .buy2{padding:13px 22px;border-radius:14px;border:none;cursor:pointer;font-family:inherit;font-weight:900;font-size:14px;background:linear-gradient(180deg,#25FF85,#0BD45F);color:#04210F;box-shadow:0 0 24px rgba(16,255,112,.42), inset 0 1px 0 rgba(255,255,255,.45)}
 .price .from{font-size:10px;color:var(--muted);font-weight:700}
 
+/* ---------- BOAS FESTAS ---------- */
+.xlights{display:flex;justify-content:space-between;padding:4px 5px 0;position:relative;z-index:3}
+.xlights::before{content:"";position:absolute;left:0;right:0;top:3px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent)}
+.xlights i{width:6px;height:11px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 9px var(--c),0 0 20px var(--c);animation:xglow 2.2s ease-in-out infinite}
+@keyframes xglow{0%,100%{opacity:.32;transform:translateY(0)}50%{opacity:1;transform:translateY(1.5px)}}
+.xband{margin-top:10px;display:flex;gap:10px;align-items:center;padding:11px 14px;border-radius:16px;border:1px solid rgba(255,72,72,.3);background:linear-gradient(120deg,rgba(255,60,60,.16),rgba(16,255,112,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.xband span{font-size:20px;line-height:1}
+.xband p{margin:0;font-size:12.5px;line-height:1.45;color:#DCE6DF;font-weight:600}
+.xband b{color:#fff}
+.xhat{position:absolute;left:8px;top:-10px;width:30px;height:26px;z-index:5;pointer-events:none;transform:rotate(-12deg);filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))}
+.xhat2{position:absolute;right:5px;top:3px;width:26px;height:22px;z-index:4;pointer-events:none;transform:rotate(11deg);filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.brand{position:relative}
+.xsnow{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.xsnow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.45;animation:xsnow linear infinite}
+@keyframes xsnow{0%{transform:translateY(-12vh) translateX(0)}100%{transform:translateY(112vh) translateX(26px)}}
+
 /* ---------- SEARCH ---------- */
 .searchbox{
   position:fixed;left:50%;top:16px;transform:translate(-50%,-140%);width:min(480px,92vw);z-index:110;
@@ -517,6 +533,10 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
 <div class="shell">
 
   <!-- ======= HEADER ======= -->
+  <div class="xlights" aria-hidden="true">
+    <i style="--c:#10FF70;animation-delay:0s"></i><i style="--c:#FFD24A;animation-delay:.3s"></i><i style="--c:#FF4B42;animation-delay:.6s"></i><i style="--c:#10FF70;animation-delay:.9s"></i><i style="--c:#FFD24A;animation-delay:1.2s"></i><i style="--c:#FF4B42;animation-delay:1.5s"></i><i style="--c:#10FF70;animation-delay:1.8s"></i><i style="--c:#FFD24A;animation-delay:.15s"></i><i style="--c:#FF4B42;animation-delay:.45s"></i><i style="--c:#10FF70;animation-delay:.75s"></i><i style="--c:#FFD24A;animation-delay:1.05s"></i><i style="--c:#FF4B42;animation-delay:1.35s"></i>
+  </div>
+
   <header class="top">
     <div class="top-row">
       <a class="brand" href="#">
@@ -530,6 +550,7 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
           <path fill="#10FF70" d="M33 44c4-3 9-3 13 0-4 4-9 5-13 0zm21 0c4-3 9-3 13 0-4 4-9 5-13 0z"/>
           <path fill="#0B0F0C" stroke="#2A332C" stroke-width="2" d="M41 62h18l-4 8h-10z"/>
         </svg>
+        <span class="xhat" aria-hidden="true"><svg viewBox="0 0 40 34"><path d="M11 24 20 5q2-3 5-1l-2 6 3 14z" fill="#E53935"/><circle cx="24.5" cy="4.6" r="4" fill="#fff"/><rect x="7" y="22" width="28" height="8" rx="4" fill="#fff"/></svg></span>
         <span class="brand-text">
           <span class="brand-name">Cisinho</span>
           <span class="brand-sub">Streamings</span>
@@ -562,6 +583,11 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
       </div>
     </div>
   </header>
+
+  <div class="xband">
+    <span>🎄</span>
+    <p><b>Feliz Natal</b> e boas festas da equipe Cisinho Streamings — entregas automáticas todos os dias.</p>
+  </div>
 
   <!-- ======= HERO ======= -->
   <section class="hero" id="hero">
@@ -773,6 +799,23 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
   <input type="text" id="searchInput" placeholder="Buscar Netflix, Disney+, Premiere..." />
 </div>
 
+<div class="xsnow" aria-hidden="true">
+  <i style="left:4%;width:5px;height:5px;animation-duration:13s;animation-delay:0s"></i>
+  <i style="left:12%;width:3px;height:3px;animation-duration:17s;animation-delay:2s"></i>
+  <i style="left:21%;width:4px;height:4px;animation-duration:15s;animation-delay:5s"></i>
+  <i style="left:29%;width:6px;height:6px;animation-duration:19s;animation-delay:1s"></i>
+  <i style="left:37%;width:3px;height:3px;animation-duration:14s;animation-delay:7s"></i>
+  <i style="left:45%;width:5px;height:5px;animation-duration:18s;animation-delay:3s"></i>
+  <i style="left:53%;width:4px;height:4px;animation-duration:16s;animation-delay:9s"></i>
+  <i style="left:61%;width:3px;height:3px;animation-duration:12s;animation-delay:4s"></i>
+  <i style="left:69%;width:6px;height:6px;animation-duration:20s;animation-delay:6s"></i>
+  <i style="left:77%;width:4px;height:4px;animation-duration:15s;animation-delay:8s"></i>
+  <i style="left:85%;width:5px;height:5px;animation-duration:17s;animation-delay:2.5s"></i>
+  <i style="left:93%;width:3px;height:3px;animation-duration:13s;animation-delay:10s"></i>
+  <i style="left:66%;width:3px;height:3px;animation-duration:22s;animation-delay:12s"></i>
+  <i style="left:17%;width:3px;height:3px;animation-duration:21s;animation-delay:14s"></i>
+</div>
+
 <div class="toast" id="toast">Produto adicionado ao carrinho</div>
 
 <script>
@@ -787,48 +830,51 @@ const WHATSAPP_MSG = "Olá! Vim pelo site da Cisinho Streamings e quero saber ma
 const COMMUNITY_LINK = "https://t.me/+cMJW-oRIo1c2YTJh";
 /* Servidor do Pix (Cloudflare Worker → Mercado Pago). Não mexa aqui. */
 const WORKER_URL = "https://cisinho-streamings.alvesjose86465.workers.dev";
+/* Decoração de Natal / boas festas. Troque para false quando a data passar. */
+const NATAL = true;
+const XHAT = `<span class="xhat2" aria-hidden="true"><svg viewBox="0 0 40 34"><path d="M11 24 20 5q2-3 5-1l-2 6 3 14z" fill="#E53935"/><circle cx="24.5" cy="4.6" r="4" fill="#fff"/><rect x="7" y="22" width="28" height="8" rx="4" fill="#fff"/></svg></span>`;
+if(!NATAL){
+  document.querySelectorAll(".xlights,.xband,.xsnow,.xhat").forEach(function(e){ e.remove(); });
+}
 
 /* ---------------- ARTES DOS CARDS (SVG, sem depender de imagem externa) ---------------- */
 const ART = (() => {
-  /* Cada arte: painel de vidro + brilho na cor da marca + nome pequeno + nome grande + selo */
-  const mk = (gid, accent, small, big, badge) => {
+  /* Cada arte: brilho na cor da marca + nome grande + selo em pílula (estilo vitrine) */
+  const mk = (gid, accent, big, badge) => {
     const n = big.length;
-    const fs = n <= 4 ? 30 : n <= 6 ? 27 : n <= 8 ? 23 : n <= 10 ? 20 : n <= 13 ? 17 : 15;
-    const bw = badge ? Math.round(badge.length * 5.2 + 14) : 0;
+    const fs = Math.min(34, Math.floor(130 / (n * 0.62)));
+    const bw = Math.round(badge.length * 5.2 + 16);
     return `<svg class="art" viewBox="0 0 160 100" aria-hidden="true">`
-      + `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">`
-      + `<stop offset="0" stop-color="#fff" stop-opacity=".3"/>`
-      + `<stop offset=".55" stop-color="#fff" stop-opacity=".05"/>`
-      + `<stop offset="1" stop-color="#fff" stop-opacity="0"/>`
-      + `</linearGradient></defs>`
-      + `<rect x="7" y="5" width="146" height="90" rx="20" fill="url(#${gid})" stroke="#fff" stroke-opacity=".17"/>`
-      + `<circle cx="136" cy="12" r="38" fill="${accent}" opacity=".22"/>`
-      + `<circle cx="22" cy="94" r="32" fill="${accent}" opacity=".16"/>`
-      + (small ? `<text x="80" y="30" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" font-size="8.5" font-weight="700" letter-spacing="2.4" fill="${accent}">${small}</text>` : "")
-      + `<text x="80" y="${badge ? 61 : 67}" text-anchor="middle" style="font-family:'Arial Black',Arial,sans-serif" font-size="${fs}" font-weight="900" fill="#fff">${big}</text>`
-      + (badge ? `<rect x="${80 - bw / 2}" y="69" width="${bw}" height="17" rx="8.5" fill="rgba(0,0,0,.36)" stroke="#fff" stroke-opacity=".22"/>`
-        + `<text x="80" y="81.5" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" font-size="8.5" font-weight="800" letter-spacing="1" fill="#fff">${badge}</text>` : "")
+      + `<defs><radialGradient id="${gid}" cx=".5" cy=".5" r=".5">`
+      + `<stop offset="0" stop-color="${accent}" stop-opacity=".55"/>`
+      + `<stop offset="1" stop-color="${accent}" stop-opacity="0"/>`
+      + `</radialGradient></defs>`
+      + `<circle cx="150" cy="0" r="62" fill="url(#${gid})"/>`
+      + `<circle cx="6" cy="104" r="52" fill="url(#${gid})" opacity=".7"/>`
+      + `<text x="80" y="46" text-anchor="middle" style="font-family:'Arial Black',Arial,sans-serif" font-size="${fs}" font-weight="900" fill="#fff">${big}</text>`
+      + `<rect x="${80 - bw / 2}" y="57" width="${bw}" height="19" rx="9.5" fill="rgba(0,0,0,.42)" stroke="#fff" stroke-opacity=".26"/>`
+      + `<text x="80" y="70.5" text-anchor="middle" style="font-family:Arial,Helvetica,sans-serif" font-size="8.5" font-weight="800" letter-spacing="1" fill="#fff">${badge}</text>`
       + `</svg>`;
   };
   return {
-    "Netflix Premium 4K":        mk("ag01", "#FF4B42", "STREAMING", "NETFLIX", "4K HDR"),
-    "Netflix Padrão":            mk("ag02", "#FF4B42", "STREAMING", "NETFLIX", "FULL HD"),
-    "Disney+ Premium":           mk("ag03", "#6C93FF", "STREAMING", "Disney+", "PREMIUM"),
-    "HBO Max":                   mk("ag04", "#B983FF", "STREAMING", "HBO max", "SÉRIES E FILMES"),
-    "Prime Video":               mk("ag05", "#38BDF8", "STREAMING", "prime video", "CATÁLOGO COMPLETO"),
-    "Globoplay + Canais":        mk("ag06", "#FF6B7F", "STREAMING", "globoplay", "CANAIS AO VIVO"),
-    "Paramount+":                mk("ag07", "#4E8CFF", "STREAMING", "Paramount+", "FILMES E SÉRIES"),
-    "Apple TV+":                 mk("ag08", "#D5D9DE", "STREAMING", "Apple TV+", "ORIGINALS"),
-    "Telecine":                  mk("ag09", "#4CC3EE", "STREAMING", "TELECINE", "FILMES DE CINEMA"),
-    "Crunchyroll":               mk("ag10", "#FF8A3D", "STREAMING", "crunchyroll", "ANIMES"),
-    "Discovery+":                mk("ag11", "#45C1F0", "STREAMING", "Discovery+", "DOCUMENTÁRIOS"),
-    "Premiere FC":               mk("ag12", "#4CC7F5", "FUTEBOL", "PREMIERE", "JOGOS AO VIVO"),
-    "Star+":                     mk("ag13", "#6E9BFF", "ESPORTES", "STAR+", "ESPN E SÉRIES"),
-    "DAZN":                      mk("ag14", "#B6F04A", "ESPORTES", "DAZN", "AO VIVO"),
-    "Combo Netflix + Disney+":   mk("ag15", "#7DFFB8", "2 EM 1", "COMBO", "NETFLIX + DISNEY+"),
-    "Combo Max + Prime Video":   mk("ag16", "#7DFFB8", "2 EM 1", "COMBO", "MAX + PRIME VIDEO"),
-    "Combo Globoplay + Premiere":mk("ag17", "#7DFFB8", "2 EM 1", "COMBO", "GLOBOPLAY + PREMIERE"),
-    "IPTV Cisinho":              mk("ag18", "#FFD24A", "CISINHO STREAMINGS", "IPTV", "CANAIS AO VIVO 24H")
+    "Netflix Premium 4K":        mk("ag01", "#FF4B42", "NETFLIX", "4K HDR"),
+    "Netflix Padrão":            mk("ag02", "#FF4B42", "NETFLIX", "FULL HD"),
+    "Disney+ Premium":           mk("ag03", "#6C93FF", "Disney+", "PREMIUM"),
+    "HBO Max":                   mk("ag04", "#B983FF", "HBO max", "SÉRIES E FILMES"),
+    "Prime Video":               mk("ag05", "#38BDF8", "prime video", "CATÁLOGO COMPLETO"),
+    "Globoplay + Canais":        mk("ag06", "#FF6B7F", "globoplay", "CANAIS AO VIVO"),
+    "Paramount+":                mk("ag07", "#4E8CFF", "Paramount+", "FILMES E SÉRIES"),
+    "Apple TV+":                 mk("ag08", "#D5D9DE", "Apple TV+", "ORIGINALS"),
+    "Telecine":                  mk("ag09", "#4CC3EE", "TELECINE", "FILMES DE CINEMA"),
+    "Crunchyroll":               mk("ag10", "#FF8A3D", "crunchyroll", "ANIMES"),
+    "Discovery+":                mk("ag11", "#45C1F0", "Discovery+", "DOCUMENTÁRIOS"),
+    "Premiere FC":               mk("ag12", "#4CC7F5", "PREMIERE", "JOGOS AO VIVO"),
+    "Star+":                     mk("ag13", "#6E9BFF", "STAR+", "ESPN E SÉRIES"),
+    "DAZN":                      mk("ag14", "#B6F04A", "DAZN", "AO VIVO"),
+    "Combo Netflix + Disney+":   mk("ag15", "#7DFFB8", "COMBO", "NETFLIX + DISNEY+"),
+    "Combo Max + Prime Video":   mk("ag16", "#7DFFB8", "COMBO", "MAX + PRIME VIDEO"),
+    "Combo Globoplay + Premiere":mk("ag17", "#7DFFB8", "COMBO", "GLOBOPLAY + PREMIERE"),
+    "IPTV Cisinho":              mk("ag18", "#FFD24A", "IPTV", "CANAIS AO VIVO 24H")
   };
 })();
 
@@ -901,6 +947,7 @@ function render(){
         <div class="sheen"></div>
         <div class="scan"></div>
         ${p.tag ? `<span class="tag ${p.hot ? "hot" : ""}">${p.hot ? "🎁 " : ""}${p.tag}</span>` : ""}
+        ${NATAL ? XHAT : ""}
         <span class="mark">${ART[p.n] || p.m}</span>
       </div>
       <div class="pbody">
