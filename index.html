@@ -638,12 +638,8 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
 
     <div class="pills-wrap">
       <div class="pills" id="pills">
-        <button class="pill active" data-cat="todos">Todos <span class="num" id="catCount">(19)</span></button>
+        <button class="pill active" data-cat="todos">Todos <span class="num" id="catCount">(1)</span></button>
         <button class="pill gold" data-cat="iptv">📺 IPTV</button>
-        <button class="pill gold" data-cat="ofertas">🔥 Ofertas</button>
-        <button class="pill" data-cat="filmes">FILMES & SÉRIES</button>
-        <button class="pill" data-cat="esportes">ESPORTES</button>
-        <button class="pill" data-cat="combos">COMBOS</button>
       </div>
     </div>
   </header>
@@ -761,7 +757,7 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
     </div>
     <div class="c-txt">
       <h3>Entre na comunidade Cisinho</h3>
-      <p>Ofertas antes de todo mundo, avisos de novos streamings no catálogo e um lugar para tirar dúvidas com a gente.</p>
+      <p>Novidades do IPTV, avisos de manutenção e um lugar para tirar dúvidas com a gente.</p>
     </div>
     <button class="btn-wa" id="communityBtn">Entrar na comunidade</button>
   </section>
@@ -779,8 +775,8 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
 
   <!-- ======= CTA STRIP ======= -->
   <section class="strip">
-    <h3>🎁 Só streamings, do jeito certo</h3>
-    <p>Fale com o suporte e receba o catálogo completo de assinaturas: filmes, séries e esportes ao vivo. Entrega automática e pagamento no Pix.</p>
+    <h3>🎁 IPTV Cisinho, do jeito certo</h3>
+    <p>Fale com o suporte e receba o acesso completo: canais ao vivo, filmes, séries e futebol. Pagamento no Pix e escolha do plano.</p>
     <div class="row">
       <button class="btn-wa" id="waBtn">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2z"/></svg>
@@ -851,7 +847,7 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
       <p>O atendimento e as entregas manuais funcionam de segunda a sábado, das 8h às 23h. Entregas automáticas seguem normalmente todos os dias.</p>
     </details>
     <details>
-      <summary>E se o streaming não funcionar?</summary>
+      <summary>E se o acesso não funcionar?</summary>
       <p>Chame no WhatsApp que a gente verifica e resolve. Nossa garantia cobre problemas de acesso no período do seu plano.</p>
     </details>
   </section>
@@ -936,7 +932,7 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
 
 <!-- ======= SEARCH ======= -->
 <div class="searchbox" id="searchbox">
-  <input type="text" id="searchInput" placeholder="Buscar Netflix, Disney+, Premiere..." />
+  <input type="text" id="searchInput" placeholder="Buscar IPTV..." />
 </div>
 
 <div class="xsnow" aria-hidden="true">
@@ -964,7 +960,7 @@ footer .cp{color:var(--muted-2);font-size:11.5px;line-height:1.6;font-weight:500
    Ex.: "5584999998888"  (55 = Brasil, 84 = DDD). Deixe vazio que o botão só avisa.
 --------------------------------------------- */
 const WHATSAPP_NUMBER = "5592984552616";
-const WHATSAPP_MSG = "Olá! Vim pelo site da Cisinho Streamings e quero saber mais sobre as assinaturas.";
+const WHATSAPP_MSG = "Olá! Vim pelo site da Cisinho Streamings e quero saber mais sobre o IPTV Cisinho.";
 /* Link do grupo/comunidade. Cole aqui o convite (ex.: https://chat.whatsapp.com/XXXX).
    Se ficar vazio, o botão abre uma conversa no WhatsApp da loja. */
 const COMMUNITY_LINK = "https://t.me/+cMJW-oRIo1c2YTJh";
@@ -1026,33 +1022,12 @@ const IPTV_OPTS = [
   {k:"Anual",      t:"365 dias", p:180, o:420, s:"ano"}
 ];
 const PRODUCTS = [
-  {n:"Netflix Premium 4K", d:"4 telas • Ultra HD", p:24.90, o:49.90, cat:"filmes", g:"linear-gradient(140deg,#E50914,#7A0207)", m:"N", tag:"TOP", hot:true},
-  {n:"Netflix Padrão", d:"2 telas • Full HD", p:16.90, o:34.90, cat:"filmes", g:"linear-gradient(140deg,#B80712,#4A0206)", m:"N", tag:"", hot:false},
-  {n:"Disney+ Premium", d:"Marvel • Star Wars • Pixar", p:19.90, o:43.90, cat:"filmes", g:"linear-gradient(140deg,#1A4ED8,#0A1F6B)", m:"D+", tag:"TOP", hot:true},
-  {n:"HBO Max", d:"Séries originais e cinema", p:17.90, o:34.90, cat:"filmes", g:"linear-gradient(140deg,#7B2FF7,#2A0B5E)", m:"HBO", tag:"", hot:false},
-  {n:"Prime Video", d:"Catálogo completo", p:15.90, o:27.90, cat:"filmes", g:"linear-gradient(140deg,#00A8E1,#003E5C)", m:"PV", tag:"", hot:false},
-  {n:"Globoplay + Canais", d:"Novelas e canais ao vivo", p:19.90, o:36.90, cat:"filmes", g:"linear-gradient(140deg,#F04158,#6B0C18)", m:"G", tag:"", hot:false},
-  {n:"Paramount+", d:"Filmes e séries", p:11.90, o:23.90, cat:"filmes", g:"linear-gradient(140deg,#0064FF,#00276B)", m:"P+", tag:"", hot:false},
-  {n:"Apple TV+", d:"Originals Apple", p:14.90, o:28.90, cat:"filmes", g:"linear-gradient(140deg,#48484A,#0A0A0B)", m:"TV", tag:"", hot:false},
-  {n:"Telecine", d:"Filmes de cinema", p:13.90, o:26.90, cat:"filmes", g:"linear-gradient(140deg,#00A0DF,#00405C)", m:"TC", tag:"", hot:false},
-  {n:"Crunchyroll", d:"Animes sem anúncios", p:12.90, o:24.90, cat:"filmes", g:"linear-gradient(140deg,#F47521,#7A3406)", m:"CR", tag:"", hot:false},
-  {n:"Discovery+", d:"Documentários e reality", p:14.90, o:29.90, cat:"filmes", g:"linear-gradient(140deg,#1D9BD1,#0A3A50)", m:"Dc", tag:"", hot:false},
-  {n:"Premiere FC", d:"Futebol ao vivo", p:23.90, o:49.90, cat:"esportes", g:"linear-gradient(140deg,#0EA5E9,#053B52)", m:"P", tag:"TOP", hot:true},
-  {n:"Star+", d:"ESPN e séries", p:18.90, o:37.90, cat:"esportes", g:"linear-gradient(140deg,#1B3FA0,#08163E)", m:"S+", tag:"", hot:false},
-  {n:"DAZN", d:"Esportes ao vivo", p:24.90, o:49.90, cat:"esportes", g:"linear-gradient(140deg,#1F2937,#000000)", m:"DZ", tag:"", hot:false},
-  {n:"Combo Netflix + Disney+", d:"2 assinaturas no mesmo Pix", p:39.90, o:83.90, cat:"combos", g:"linear-gradient(140deg,#E50914,#1A4ED8)", m:"2x", tag:"COMBO", hot:true},
-  {n:"Combo Max + Prime Video", d:"2 assinaturas no mesmo Pix", p:29.90, o:62.90, cat:"combos", g:"linear-gradient(140deg,#7B2FF7,#00A8E1)", m:"2x", tag:"COMBO", hot:true},
-  {n:"Combo Globoplay + Premiere", d:"Filmes e futebol ao vivo", p:37.90, o:86.90, cat:"combos", g:"linear-gradient(140deg,#F04158,#0EA5E9)", m:"2x", tag:"COMBO", hot:true},
   {n:"IPTV Cisinho", d:"Canais, filmes e futebol ao vivo", p:35, o:105, cat:"iptv", g:"linear-gradient(140deg,#FFC53D,#8A5B00)", m:"<span style='font-size:26px'>IPTV</span>", tag:"NOVO", hot:true, opts:IPTV_OPTS}
 ];
 
 const CAT_TITLES = {
-  todos:["Mais vendidos","Entrega imediata após o pagamento no Pix"],
-  ofertas:["🔥 Ofertas da semana","Os streamings mais procurados com desconto"],
-  filmes:["Filmes & Séries","Netflix, Disney+, Max, Prime e mais"],
-  esportes:["Esportes ao vivo","Futebol e campeonatos com entrega automática"],
-  combos:["Combos","Dois streamings em um único pagamento"],
-  iptv:["IPTV","Canais, filmes e futebol ao vivo — toque no card e escolha o plano"]
+  todos:["IPTV Cisinho","Canais, filmes e futebol ao vivo — toque no card e escolha o plano"],
+  iptv:["IPTV Cisinho","Canais, filmes e futebol ao vivo — toque no card e escolha o plano"]
 };
 
 /* ---------------- ESTADO ---------------- */
@@ -1435,7 +1410,7 @@ let slide = 1;
 const SLIDES = [
   {t:["Suporte via","WhatsApp"], b:"Atendimento rápido e personalizado"},
   {t:["Entrega","Automática"], b:"Acesso liberado em segundos, 24h por dia"},
-  {t:["Assinaturas","de Streaming"], b:"Netflix, Disney+, Max, Prime e muito mais"}
+  {t:["IPTV","Cisinho"], b:"Canais, filmes e futebol ao vivo, todos os dias"}
 ];
 function setSlide(n){
   slide = (n + SLIDES.length) % SLIDES.length;
